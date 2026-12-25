@@ -76,6 +76,27 @@ def to_ascii_domain(domain):
         return None
 
 
+def split_domains(value):
+    """Split a `a.com|~b.com` option value.
+
+    Returns (included, excluded, narrowed); `narrowed` says whether the filter
+    named any site to include, even one dropped here because
+    declarativeNetRequest has no wildcard domains.
+    """
+    inc, exc, narrowed = [], [], False
+    for d in value.split("|"):
+        d = d.strip()
+        negated = d.startswith("~")
+        d = d.lstrip("~")
+        if not d:
+            continue
+        narrowed = narrowed or not negated
+        d = None if "*" in d else to_ascii_domain(d)
+        if d:
+            (exc if negated else inc).append(d)
+    return inc, exc, narrowed
+
+
 def parse_options(option_str):
     """Parse the $option part. Returns (condition_extras, priority, drop_reason)."""
     cond = {}
@@ -109,39 +130,27 @@ def parse_options(option_str):
         elif name == "all":
             include_types = list(ALL_RESOURCE_TYPES)
         elif name in ("domain", "from"):
-            inc, exc = [], []
-            for d in value.split("|"):
-                d = d.strip()
-                neg = d.startswith("~")
-                d = d.lstrip("~")
-                if not d or "*" in d:
-                    continue
-                d = to_ascii_domain(d)
-                if d is None:
-                    continue
-                (exc if neg else inc).append(d)
+            inc, exc, narrowed = split_domains(value)
             if inc:
                 cond["initiatorDomains"] = inc
             if exc:
                 cond["excludedInitiatorDomains"] = exc
-            if not inc and not exc:
+            # A filter that named sites, none of which can be expressed, must
+            # not turn into one that applies everywhere.
+            if (narrowed and not inc) or (not inc and not exc):
                 return None, None, "empty-domain-option"
-        elif name in ("to",):
-            inc = []
-            for d in value.split("|"):
-                d = to_ascii_domain(d.strip().lstrip("~"))
-                if d:
-                    inc.append(d)
+        elif name == "to":
+            inc, exc, narrowed = split_domains(value)
             if inc:
                 cond["requestDomains"] = inc
-        elif name in ("denyallow",):
-            exc = []
-            for d in value.split("|"):
-                d = to_ascii_domain(d.strip())
-                if d:
-                    exc.append(d)
             if exc:
-                cond["excludedRequestDomains"] = exc
+                cond.setdefault("excludedRequestDomains", []).extend(exc)
+            if (narrowed and not inc) or (not inc and not exc):
+                return None, None, "empty-domain-option"
+        elif name == "denyallow":
+            inc, _, _ = split_domains(value)
+            if inc:
+                cond.setdefault("excludedRequestDomains", []).extend(inc)
         elif name in RESOURCE_TYPE_MAP:
             (exclude_types if negated else include_types).append(RESOURCE_TYPE_MAP[name])
         else:
@@ -150,7 +159,11 @@ def parse_options(option_str):
     if include_types:
         cond["resourceTypes"] = sorted(set(include_types))
     elif exclude_types:
-        cond["excludedResourceTypes"] = sorted(set(exclude_types))
+        # A filter never applies to page navigations unless it says $document.
+        # declarativeNetRequest has the same default, but only while neither
+        # type list is given: with an exclusion list, everything not on it is
+        # matched, main_frame included, and the page itself fails to open.
+        cond["excludedResourceTypes"] = sorted({*exclude_types, "main_frame"})
 
     return cond, priority, ("cosmetic-only" if cosmetic_only and option_str else None)
 
@@ -189,9 +202,13 @@ def convert(lines):
         if pattern.startswith("/") and pattern.endswith("/") and len(pattern) > 2:
             stats["regex"] += 1
             continue
-        if not pattern:
-            stats["invalid"] += 1
-            continue
+        # `||*foo` means "foo anywhere", and Chrome rejects that spelling -- not
+        # just the rule but the whole extension. A pattern that is nothing but
+        # wildcards is the same as no pattern.
+        if pattern.startswith("||*"):
+            pattern = pattern[2:].lstrip("*")
+        elif not pattern.strip("*"):
+            pattern = ""
         if not is_ascii(pattern):
             # Try to punycode a plain domain pattern, otherwise skip.
             m = re.match(r"^\|\|(.+?)(\^.*)$", pattern)
@@ -210,11 +227,15 @@ def convert(lines):
             stats["cosmetic"] += 1
             continue
 
-        pattern_lower = pattern.lower()
+        # `$script,domain=example.com` has no pattern and is fine: the options
+        # carry the scope. Without a domain it would match the entire web.
+        if not pattern and not (cond_extras.keys() & {"initiatorDomains", "requestDomains"}):
+            stats["invalid"] += 1
+            continue
 
         # Batch the two overwhelmingly common shapes into requestDomains rules.
         if not is_exception and priority == 1:
-            m = DOMAIN_RULE_RE.match(pattern_lower)
+            m = DOMAIN_RULE_RE.match(pattern.lower())
             if m and not option_str:
                 plain_block_domains.append(m.group(1))
                 continue
@@ -222,10 +243,12 @@ def convert(lines):
                 plain_3p_block_domains.append(m.group(1))
                 continue
 
-        condition = {"urlFilter": pattern_lower}
+        condition = {}
+        if pattern:
+            match_case = cond_extras.get("isUrlFilterCaseSensitive", False)
+            condition["urlFilter"] = pattern if match_case else pattern.lower()
+            condition["isUrlFilterCaseSensitive"] = match_case
         condition.update(cond_extras)
-        if "isUrlFilterCaseSensitive" not in condition:
-            condition["isUrlFilterCaseSensitive"] = False
 
         if is_exception:
             # A $document exception whitelists the whole page.
