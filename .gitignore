@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# Written by Chrome into whatever folder it loads
+_metadata/

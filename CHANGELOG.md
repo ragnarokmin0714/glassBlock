@@ -4,6 +4,52 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.5.0]
+
+### Fixed
+- **Chrome refused to load 1.4.0 at all.** EasyList China has two filters that
+  start with `||*`, which declarativeNetRequest does not allow, and one bad rule
+  rejects the whole extension. The converter now rewrites them.
+- **Pages with an ad-like address would not open.** A filter such as
+  `.ca/ads/$~xmlhttprequest` became a rule that also matched the page itself,
+  because Chrome drops its "not page navigations" default as soon as a rule has
+  an exclusion list. 130 rules were affected.
+- **Pause on this site left element hiding on** while the popup said the rules
+  were bypassed. It now switches off both. The stylesheets cannot be withdrawn
+  from a page, so every rule sits inside `html:not([data-glassblock-off])` and
+  a new content script, `pause.js`, sets that attribute on paused sites. Costs
+  the `storage` permission. The alternative, registering the stylesheets at run
+  time, needs host access to every site.
+- A paused site could still have its first requests blocked when moving from one
+  of its pages to another, because Chrome can apply `allowAllRequests` too late.
+  A second rule, keyed on the initiator, closes the gap.
+- The popup did not recognise a pause set on a parent domain, so a subdomain
+  offered to pause again and could not resume.
+- With every ruleset off, the popup said "Paused" although hiding was still on.
+- Filters without a pattern (`$script,third-party,domain=...`) were dropped as
+  invalid; the 16 that name their sites are now converted.
+- `$match-case` patterns were lowercased and `$to=~domain` was read as its
+  opposite. No current filter uses either.
+
+### Added
+- **`$generichide` exceptions are honoured.** The lists name about 390 sites
+  where generic hiding breaks the page; `hide-generic.css` now stays off them,
+  through `exclude_matches` in the manifest (`tools/gen-exemptions.py`).
+- `hide-ads.css` also applies inside iframes.
+- `tools/check-rules.py`, which `tools/update-lists.sh` runs before replacing
+  anything: a refresh that Chrome would reject is refused.
+- Tests, via `tools/run-tests.sh`, including one that loads the extension in
+  Chromium and drives the popup.
+- `tools/deploy-timer.sh`, a weekly systemd timer for the refresh, replacing the
+  cron example.
+- `LICENSE` (MIT, for the extension code).
+
+### Changed
+- Refreshed all lists (2026-12-25). The previous snapshot was from September and
+  lacked 44% of the domains EasyList now blocks. The refresh also ends
+  a cost of about 10 ms per class change on `<body>` on a large page, which came
+  from selectors that upstream has since removed.
+
 ## [1.4.0]
 
 ### Added

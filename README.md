@@ -4,13 +4,16 @@ A minimal, self-built Chrome ad blocker based on the Manifest V3 `declarativeNet
 
 The extension code is a few hundred lines with zero dependencies, and filtering is declarative — the browser engine does the matching, not a content script reading your pages. You can audit every line, and nobody can push a malicious update to you.
 
-It holds three permissions, and it is worth knowing exactly what each buys:
+It holds four permissions, and it is worth knowing exactly what each buys:
 
 | Permission | Why | Scope |
 |---|---|---|
 | `declarativeNetRequest` | The blocking itself | No page access; rules are evaluated by Chrome |
 | `activeTab` | Reading the current tab's hostname, so "Pause on this site" knows which site you mean | Granted only for the tab you are on, only when you click the toolbar icon, and it lapses on navigation |
 | `declarativeNetRequestFeedback` | The match counter in the popup | Chrome grants it to unpacked extensions only. Drop it from `manifest.json` if you ever pack this — the popup degrades quietly |
+| `storage` | The list of paused sites, for `pause.js` | Local to the extension; no page access |
+
+One content script, `pause.js`, runs on every page: it compares the host name with your paused sites and switches element hiding off on a match. It reads nothing else.
 
 If you would rather not grant `activeTab`, delete it from `manifest.json` and delete the `.site` block from `popup.html`; everything else keeps working.
 
@@ -18,17 +21,23 @@ If you would rather not grant `activeTab`, delete it from `manifest.json` and de
 
 | File | Purpose |
 |------|---------|
-| `manifest.json` | Extension manifest (permissions, rulesets, content script, popup) |
+| `manifest.json` | Extension manifest (permissions, rulesets, content scripts, popup). The `exclude_matches` / `exclude_globs` lists in it are **generated** |
 | `rules_easylist.json` | EasyList converted to declarativeNetRequest rules (ads) |
 | `rules_easylistchina.json` | EasyList China converted to declarativeNetRequest rules (mainland ad networks) |
 | `rules_easyprivacy.json` | EasyPrivacy converted to declarativeNetRequest rules (trackers) |
 | `rules_custom.json` | Your own hand-written rules |
+| `pause.js` | Content script that switches element hiding off on a paused site |
 | `hide-generic.css` | **Generated.** EasyList/EasyList China generic element-hiding rules as plain CSS (~14k selectors) |
 | `hide-ads.css` | Hand-written cosmetic filtering, applied to every site |
 | `popup.html` / `popup.js` | Toolbar popup with per-ruleset on/off toggles |
 | `tools/convert.py` | Converter: Adblock Plus filter syntax → MV3 rule JSON |
 | `tools/gen-cosmetic.py` | Generator: generic `##` element-hiding filters → `hide-generic.css` |
-| `tools/update-lists.sh` | One-command refresh of the EasyList/EasyPrivacy rule files |
+| `tools/gen-exemptions.py` | Generator: `$generichide` exceptions → the sites `hide-generic.css` stays off, in `manifest.json` |
+| `tools/check-rules.py` | Checks the rule files for anything Chrome would refuse to load |
+| `tools/update-lists.sh` | One-command refresh of everything generated from the lists |
+| `tools/deploy-timer.sh` | Installs a weekly systemd timer for `update-lists.sh` (units in `tools/systemd/`) |
+| `tools/run-tests.sh` | Runs every test, including loading the extension in Chromium |
+| `LICENSE` | MIT, for the extension code; see "Licensing and attribution" |
 | `CHANGELOG.md` | Version history and release notes |
 | `icons/` | Master `icon.svg` plus exported `icon16/48/128.png` used by the manifest |
 
@@ -65,14 +74,15 @@ The bundled EasyList/EasyPrivacy snapshots are current as of the commit date. Up
 tools/update-lists.sh
 ```
 
-The script downloads the latest lists, converts them, verifies the total stays under Chrome's guaranteed 30,000-rule limit, and only then replaces the rule files — a failed download can never leave you with corrupt rules. Afterwards, reload the extension at `chrome://extensions` (Chrome only reads static rule files at load time, so this last click cannot be automated).
+The script downloads the latest lists, converts them, checks that Chrome will accept every rule and that the total stays under its guaranteed 30,000-rule limit, and only then replaces the files — a failed download can never leave you with corrupt rules. Afterwards, reload the extension at `chrome://extensions` (Chrome only reads static rule files at load time, so this last click cannot be automated).
 
-To run it automatically, add a cron entry (`crontab -e`):
+To run it every Monday at 09:00, install the systemd user timer:
 
-```cron
-# Refresh filter lists every Monday at 09:00 (use the absolute path to this repo)
-0 9 * * 1 /path/to/my-adblocker/tools/update-lists.sh >> /tmp/adblock-update.log 2>&1
+```bash
+tools/deploy-timer.sh            # install; --status shows the last run, --remove undoes it
 ```
+
+A run missed because the machine was off happens once it is back. The refreshed files are left uncommitted.
 
 You'll still need to click reload in Chrome once after each refresh.
 
@@ -113,10 +123,11 @@ Full reference: [Chrome declarativeNetRequest documentation](https://developer.c
 ### Whitelisting a site
 
 The quick way: open the popup and click **Pause on this site**. That writes a
-dynamic `allowAllRequests` rule for the current hostname (and its subdomains) at
-priority 100, above every static rule, and reloads the tab. Click **Resume on
-this site** to remove it. Dynamic rules survive browser restarts and are not
-touched by `tools/update-lists.sh`.
+pair of dynamic allow rules for the current hostname (and its subdomains) at
+priority 100, above every static rule, switches element hiding off there, and
+reloads the tab. Click **Resume on this site** to undo it; on a subdomain the
+button names the site that is paused. Pauses survive browser restarts and are
+not touched by `tools/update-lists.sh`.
 
 For a permanent entry you want under version control, add an `allow` rule to
 `rules_custom.json` with a higher `priority` than the block rules:
@@ -135,12 +146,14 @@ For a permanent entry you want under version control, add an `allow` rule to
 ### Hiding more ad elements
 
 Edit `hide-ads.css` — **not** `hide-generic.css`, which is regenerated from
-upstream on every `tools/update-lists.sh` run and will lose your edits. To find a selector: right-click the ad → **Inspect**, find the ad container's `id` or `class`, and add it:
+upstream on every `tools/update-lists.sh` run and will lose your edits. To find a selector: right-click the ad → **Inspect**, find the ad container's `id` or `class`, and add it **inside the outer `html:not(...)` rule**, which is what lets Pause switch it off:
 
 ```css
-.some-ad-class,
-#some-ad-id {
-  display: none !important;
+html:not([data-glassblock-off]) {
+  .some-ad-class,
+  #some-ad-id {
+    display: none !important;
+  }
 }
 ```
 
@@ -151,20 +164,31 @@ upstream on every `tools/update-lists.sh` run and will lose your edits. To find 
 | Symptom | Fix |
 |---------|-----|
 | Rule changes don't take effect | Click reload (↻) on `chrome://extensions`, then reload the page |
+| Chrome refuses to load the extension | Run `python3 tools/check-rules.py`; one bad rule is enough to reject the whole extension |
 | Extension card shows a red "Errors" badge | Open it — usually a JSON syntax error in a rules file (trailing comma, duplicate `id`) |
-| A site's layout broke | Pause via the popup to confirm; add an `allow` rule if it's network blocking, or remove the CSS selector if it's cosmetic |
+| A site's layout broke | Pause via the popup to confirm (it turns off blocking and hiding); add an `allow` rule if it's network blocking, or remove the CSS selector if it's cosmetic |
 | Ads still showing | F12 → Network, find the ad request's domain, add it to `rules_custom.json` |
-| Ruleset fails to enable | Chrome guarantees 30,000 static rules and this extension ships ~19,600, so it fits; if you add more lists, watch the total. `tools/update-lists.sh` refuses to install a set that would exceed the limit |
+| Ruleset fails to enable | Chrome guarantees 30,000 static rules and this extension ships ~19,300, so it fits; if you add more lists, watch the total. `tools/update-lists.sh` refuses to install a set that would exceed the limit |
 
 ## Limitations (by design)
 
-- Cosmetic filtering is partial. The ~14,200 *generic* element-hiding rules from EasyList/EasyList China ship in `hide-generic.css`, but the ~15,900 *domain-scoped* ones (`example.com##.promo`) do not — a global stylesheet cannot scope by site, so those need a per-site stylesheet of their own. uBlock's procedural filters (`:has-text()`, `:upward()`) need a DOM engine and are out of scope entirely.
+- Cosmetic filtering is partial. The ~14,000 *generic* element-hiding rules from EasyList/EasyList China ship in `hide-generic.css`, but the ~15,900 *domain-scoped* ones (`example.com##.promo`) do not — a global stylesheet cannot scope by site, so those need a per-site stylesheet of their own. uBlock's procedural filters (`:has-text()`, `:upward()`) need a DOM engine and are out of scope entirely.
 - `#@#` un-hide exceptions cannot be expressed in a global stylesheet, so any selector carrying one is dropped rather than applied — erring toward showing an ad over breaking a page.
+- `hide-generic.css` covers the page itself but not the iframes in it: it costs about 6 ms per iframe, and most ad iframes are already blocked at network level. `hide-ads.css` covers both.
+- `$generichide` exceptions are honoured through the manifest. `$elemhide` ones are treated the same, so `hide-ads.css` still applies on those few sites.
 - Cannot block YouTube in-video ads or first-party ads (served from the same domain as the content).
 - No anti-adblock countermeasures — some sites will detect blocking and complain.
 - Regex filters and `$csp`/`$redirect`/`$removeparam` filters from EasyList are skipped (declarativeNetRequest cannot express them; they are a small fraction of the list).
 
+## Tests
+
+```bash
+tools/run-tests.sh
+```
+
+The converter and generator tests need only Python. The browser tests load the extension into a real Chromium through Playwright, which lives outside this repo; the top of the script says how to install it. Run them before committing refreshed lists: nothing else proves that Chrome accepts the result.
+
 ## Licensing and attribution
 
-- Extension code (`manifest.json`, `popup.*`, `hide-ads.css`, `tools/convert.py`, `tools/gen-cosmetic.py`): MIT.
-- `rules_easylist.json`, `rules_easylistchina.json`, `rules_easyprivacy.json` and **`hide-generic.css`** are derived from [EasyList, EasyList China and EasyPrivacy](https://easylist.to/), © The EasyList authors, dual-licensed under [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) and [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). These files remain under those licenses.
+- Extension code (everything not listed below): MIT, see `LICENSE`.
+- `rules_easylist.json`, `rules_easylistchina.json`, `rules_easyprivacy.json`, **`hide-generic.css`** and the exclusion lists in `manifest.json` are derived from [EasyList, EasyList China and EasyPrivacy](https://easylist.to/), © The EasyList authors, dual-licensed under [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) and [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). These files remain under those licenses.

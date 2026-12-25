@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GlassBlock",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "A minimal, self-built ad blocker: declarativeNetRequest network blocking (EasyList + EasyList China + EasyPrivacy) plus generated and hand-written cosmetic element hiding.",
   "permissions": [
     "declarativeNetRequest",
