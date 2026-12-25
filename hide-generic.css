@@ -6,9 +6,12 @@
  * written without a domain prefix so they apply everywhere. Hand-written
  * selectors live in hide-ads.css; site-scoped ones in their own files.
  *
- * 14238 selectors, emitted in chunks of 100 so that one
+ * 14004 selectors, emitted in chunks of 100 so that one
  * selector Chrome dislikes costs a chunk rather than the whole sheet.
+ * The outer rule is the switch pause.js uses on a paused site.
  */
+
+html:not([data-glassblock-off]){
 
 #AC_ad,
 #AD_160,
@@ -52,7 +55,6 @@
 #Ad_BelowContent,
 #Ad_Block,
 #Ad_TopLeaderboard,
-#Ad_windows,
 #Adbanner,
 #Adlabel,
 #AdsBannerTop,
@@ -109,9 +111,9 @@
 #BannerAd,
 #BannerAds,
 #BannerAdvert,
-#BannerAdvertisement{display:none!important}
+#BannerAdvertisement,
+#BigBoxAd{display:none!important}
 
-#BigBoxAd,
 #BigboxAdUnit,
 #BodyAd,
 #BodyTopAds,
@@ -151,8 +153,6 @@
 #IK-ad-block,
 #IM_AD,
 #J_sideFooter.side_footer,
-#Layeraa1,
-#Layeraa2,
 #LayoutBottomAdBox,
 #LayoutHomeAdBoxBottom,
 #LeftAd,
@@ -199,8 +199,7 @@
 #WelcomeAd,
 #ZAML,
 #Zi_ad_a_H,
-#__ads_dp,
-#__long_gg_container,
+#__nuxt img[decoding="async"][loading="eager"][src*="gif"],
 #aad-header-1,
 #aad-header-2,
 #aad-header-3,
@@ -210,18 +209,17 @@
 #aatop.top_box,
 #aatop[class^="top_box"],
 #ab_adblock,
-#above-comments-ad{display:none!important}
-
+#above-comments-ad,
 #above-fold-ad,
 #above-footer-ads,
 #aboveAd,
-#aboveNodeAds,
+#aboveNodeAds{display:none!important}
+
 #above_button_ad,
 #aboveplayerad,
 #abovepostads,
 #acm-ad-tag-lawrence_dfp_mobile_arkadium,
 #ad > #h2_player_prevideo,
-#ad > .pre-img,
 #ad--article--home-mobile-paramount-wrapper,
 #ad--article-bottom-wrapper,
 #ad--article-top,
@@ -311,13 +309,13 @@
 #ad-block-bottom,
 #ad-block-container,
 #ad-border,
-#ad-bottom{display:none!important}
-
+#ad-bottom,
 #ad-bottom-banner,
 #ad-bottom-fixed,
 #ad-bottom-right-container,
 #ad-bottom-wrapper,
-#ad-box,
+#ad-box{display:none!important}
+
 #ad-box-1,
 #ad-box-2,
 #ad-box-bottom,
@@ -412,13 +410,13 @@
 #ad-leaderboard-atf,
 #ad-leaderboard-bottom,
 #ad-leaderboard-container,
-#ad-leaderboard-footer{display:none!important}
-
+#ad-leaderboard-footer,
 #ad-leaderboard-header,
 #ad-leaderboard-spot,
 #ad-leaderboard-top,
 #ad-leaderboard970x90home,
-#ad-leaderboard970x90int,
+#ad-leaderboard970x90int{display:none!important}
+
 #ad-leaderboard_bottom,
 #ad-leadertop,
 #ad-lrec,
@@ -513,13 +511,13 @@
 #ad-slot-502,
 #ad-slot-lb,
 #ad-slot-right,
-#ad-slot-top{display:none!important}
-
+#ad-slot-top,
 #ad-slot1,
 #ad-slot2,
 #ad-slot4,
 #ad-slug-wrapper,
-#ad-small-banner,
+#ad-small-banner{display:none!important}
+
 #ad-space,
 #ad-space-big,
 #ad-splash,
@@ -573,7 +571,6 @@
 #ad160600,
 #ad160x600,
 #ad1[onclick="window.open(this.url)"],
-#ad1[style^="position:"],
 #ad250,
 #ad300,
 #ad300-250,
@@ -614,14 +611,14 @@
 #adBannerHeader,
 #adBannerSpacer,
 #adBannerTable,
-#adBannerTop{display:none!important}
-
+#adBannerTop,
 #adBar,
 #adBelt,
 #adBillboard,
 #adBlock01,
 #adBlockBanner,
-#adBlockContainer,
+#adBlockContainer{display:none!important}
+
 #adBlockContent,
 #adBlockOverlay,
 #adBlocks,
@@ -656,6 +653,7 @@
 #adDivContainer,
 #adFiller,
 #adFlashDiv,
+#adFloat,
 #adFooter,
 #adFot,
 #adGallery,
@@ -715,13 +713,13 @@
 #adPlacement_4,
 #adPlacement_7,
 #adPlacement_8,
-#adPlacement_9{display:none!important}
-
+#adPlacement_9,
 #adPlacer,
 #adPopover,
 #adPopup,
 #adPosition0,
-#adPosition14,
+#adPosition14{display:none!important}
+
 #adPosition5,
 #adPosition6,
 #adPosition7,
@@ -816,13 +814,13 @@
 #ad_Middle1,
 #ad_Pushdown,
 #ad_R1,
-#ad_Right{display:none!important}
-
+#ad_Right,
 #ad_Top,
 #ad_Wrap,
 #ad__billboard,
 #ad_ad,
-#ad_adsense,
+#ad_adsense{display:none!important}
+
 #ad_after_header_1,
 #ad_anchor,
 #ad_area,
@@ -917,14 +915,13 @@
 #ad_global_300x250,
 #ad_global_above_footer,
 #ad_global_header,
-#ad_global_header1{display:none!important}
-
+#ad_global_header1,
 #ad_global_header2,
-#ad_globle_div,
 #ad_h3,
 #ad_halfpage,
 #ad_head,
-#ad_header,
+#ad_header{display:none!important}
+
 #ad_header_1,
 #ad_header_container,
 #ad_headerbanner,
@@ -1018,14 +1015,14 @@
 #ad_rect_btf_02,
 #ad_rect_btf_03,
 #ad_rect_btf_04,
-#ad_rect_btf_05{display:none!important}
-
+#ad_rect_btf_05,
 #ad_rectangle,
 #ad_region1,
 #ad_region2,
 #ad_region3,
 #ad_region5,
-#ad_results,
+#ad_results{display:none!important}
+
 #ad_right,
 #ad_right_box,
 #ad_right_top,
@@ -1111,7 +1108,6 @@
 #adb_bottom,
 #adbackground,
 #adbanner-container,
-#adbanner1,
 #adbannerbox,
 #adbannerdiv,
 #adbannerleft,
@@ -1119,18 +1115,15 @@
 #adbannerwidget,
 #adbig,
 #adblade,
-#adblade_ad{display:none!important}
-
+#adblade_ad,
 #adblock-big,
 #adblock-leaderboard,
 #adblock-small,
-#adblock1,
-#adblock2,
-#adblock4,
 #adblockbottom,
 #adbn,
 #adbnr,
-#adboard,
+#adboard{display:none!important}
+
 #adbody,
 #adbottom,
 #adbottomleft,
@@ -1220,8 +1213,7 @@
 #ados1,
 #ados2,
 #ados3,
-#ados4{display:none!important}
-
+#ados4,
 #adplace,
 #adplacement,
 #adpos-top,
@@ -1231,7 +1223,8 @@
 #adposition10,
 #adposition1_container,
 #adposition2,
-#adposition3,
+#adposition3{display:none!important}
+
 #adposition4,
 #adpositionbottom,
 #adrect,
@@ -1271,7 +1264,6 @@
 #ads-bot,
 #ads-bottom,
 #ads-col,
-#ads-container,
 #ads-container-2,
 #ads-container-anchor,
 #ads-container-single,
@@ -1321,8 +1313,7 @@
 #ads125,
 #ads1_box,
 #ads2,
-#ads2_block{display:none!important}
-
+#ads2_block,
 #ads2_box,
 #ads2_container,
 #ads3,
@@ -1333,7 +1324,8 @@
 #ads300x250_2,
 #ads336x280,
 #ads4,
-#ads468x60,
+#ads468x60{display:none!important}
+
 #ads50,
 #ads7,
 #ads728,
@@ -1351,6 +1343,7 @@
 #adsLREC,
 #adsLeft,
 #adsLinkFooter,
+#adsMiddle,
 #adsMobileFixed,
 #adsMpu,
 #adsPanel,
@@ -1422,8 +1415,7 @@
 #ads_insert_container,
 #ads_layout_bottom,
 #ads_lb,
-#ads_lb_frame{display:none!important}
-
+#ads_lb_frame,
 #ads_leaderbottom,
 #ads_left,
 #ads_left_top,
@@ -1433,7 +1425,8 @@
 #ads_overlay,
 #ads_page_top,
 #ads_place,
-#ads_placeholder,
+#ads_placeholder{display:none!important}
+
 #ads_player,
 #ads_popup,
 #ads_right,
@@ -1523,8 +1516,7 @@
 #adside,
 #adsimage,
 #adsitem,
-#adskeeper{display:none!important}
-
+#adskeeper,
 #adskinleft,
 #adskinlink,
 #adskinright,
@@ -1534,7 +1526,8 @@
 #adskyscraper_flex,
 #adsleft1,
 #adslider,
-#adslist,
+#adslist{display:none!important}
+
 #adslot-below-updated,
 #adslot-download-abovefiles,
 #adslot-half-page,
@@ -1624,8 +1617,7 @@
 #adv-halfpage,
 #adv-header,
 #adv-leaderblock,
-#adv-leaderboard{display:none!important}
-
+#adv-leaderboard,
 #adv-left,
 #adv-masthead,
 #adv-middle,
@@ -1635,7 +1627,8 @@
 #adv-preroll,
 #adv-right,
 #adv-right1,
-#adv-scrollable,
+#adv-scrollable{display:none!important}
+
 #adv-sticky-1,
 #adv-sticky-2,
 #adv-title,
@@ -1725,8 +1718,7 @@
 #advert-sky,
 #advert-skyscaper,
 #advert-skyscraper,
-#advert-slider-top{display:none!important}
-
+#advert-slider-top,
 #advert-text,
 #advert-top,
 #advert-top-banner,
@@ -1736,7 +1728,8 @@
 #advertBanner,
 #advertBox,
 #advertBoxRight,
-#advertBoxSquare,
+#advertBoxSquare{display:none!important}
+
 #advertColumn,
 #advertContainer,
 #advertDB,
@@ -1826,8 +1819,7 @@
 #advertising__banner__content,
 #advertising_column,
 #advertising_container,
-#advertising_contentad{display:none!important}
-
+#advertising_contentad,
 #advertising_div,
 #advertising_header,
 #advertising_holder,
@@ -1837,7 +1829,8 @@
 #advertisment-horizontal,
 #advertisment-text,
 #advertisment1,
-#advertisment_content,
+#advertisment_content{display:none!important}
+
 #advertisment_panel,
 #advertleft,
 #advertorial,
@@ -1910,7 +1903,6 @@
 #after_heading_ad,
 #after_title_ad,
 #aigirlfriendad,
-#alert_windows > .q-dialog__backdrop,
 #amazon-ads,
 #amazon_ad,
 #analytics_ad,
@@ -1922,13 +1914,10 @@
 #aom-ad-right_side_2,
 #aom-ad-top,
 #apiBackgroundAd,
-#app > .publicAllContentBg > .bigBannerBg,
-#appad.cate,
 #apprecom1.apprecom,
 #apprecom2.apprecom,
 #arBRyGHxuDYU,
-#around-the-web{display:none!important}
-
+#around-the-web,
 #article-ad,
 #article-ad-container,
 #article-ad-content,
@@ -1941,7 +1930,8 @@
 #article-content-ad,
 #article-footer-ad,
 #article-footer-sponsors,
-#article-island-ad,
+#article-island-ad{display:none!important}
+
 #article-sidebar-ad,
 #articleAd,
 #articleAdReplacement,
@@ -1972,7 +1962,6 @@
 #aside-ad-container,
 #asideAd,
 #aside_ad,
-#aside_cat_ad_bottom,
 #asideads,
 #asinglead,
 #asx_text,
@@ -2028,8 +2017,7 @@
 #banner_pos1_ddb_0,
 #banner_pos2_ddb_0,
 #banner_pos3_ddb_0,
-#banner_pos4_ddb_0{display:none!important}
-
+#banner_pos4_ddb_0,
 #banner_sedo,
 #banner_slot,
 #banner_spacer,
@@ -2043,7 +2031,8 @@
 #bannerads,
 #banneradspace,
 #banneradvert3,
-#banneradvertise,
+#banneradvertise{display:none!important}
+
 #bannerplayer-wrap,
 #baseboard-ad,
 #baseboard-ad-wrapper,
@@ -2092,7 +2081,6 @@
 #billboard-atf,
 #billboard-container.bg-gray-100.py-3,
 #bingadcontainer2,
-#bl_mobile_float,
 #blkAds1,
 #blkAds2,
 #blkAds3,
@@ -2129,8 +2117,7 @@
 #block-taboolablock,
 #blockAd,
 #blockAds,
-#block_ad{display:none!important}
-
+#block_ad,
 #block_ad2,
 #block_ad_container,
 #block_advert,
@@ -2145,11 +2132,10 @@
 #bm-HeaderAd,
 #bn_ad,
 #bnr-300x250,
-#bnr-468x60,
+#bnr-468x60{display:none!important}
+
 #bnr-728x90,
 #bnrAd,
-#body > #left-promotion,
-#body > #right-promotion,
 #body-ads,
 #bodyAd1,
 #bodyAd2,
@@ -2175,7 +2161,6 @@
 #bottom-adspot,
 #bottom-advertising,
 #bottom-boxad,
-#bottom-gg1,
 #bottom-not-ads,
 #bottom-side-ad,
 #bottom-sponsor-add,
@@ -2224,14 +2209,12 @@
 #bottomadsense,
 #bottomadvert,
 #bottomadwrapper,
-#bottombanner,
 #bottomcontentads,
 #bottomleaderboardad,
 #bottommob.bottommob,
 #bottommpuAdvert,
 #bottommpuSlot,
-#bottomsponad{display:none!important}
-
+#bottomsponad,
 #bottomsponsoredresults,
 #box-ad,
 #box-ad-section,
@@ -2250,15 +2233,14 @@
 #box_ad_middle,
 #box_ads,
 #box_advertisement,
-#box_advertisment,
+#box_advertisment{display:none!important}
+
 #box_articlead,
 #box_text_ads,
 #boxad,
 #boxads,
 #bpAd,
 #br-ad-header,
-#breadCrumb + .c + .t[style="margin-top:8px"],
-#breadCrumb + .t[style="margin-top:8px"],
 #breadcrumb_ad,
 #breakbarad,
 #bsa_add_holder_g,
@@ -2283,13 +2265,12 @@
 #carbonads,
 #carbonads-container,
 #card-ads-top,
-#cat_intro_first_ad,
-#cat_intro_second_ad,
 #category-ad,
 #category-sponsor,
 #cellAd,
 #center-ad,
 #center-ad-group,
+#centerAd,
 #ch-ad-outer-right,
 #ch-ads,
 #channel_ad,
@@ -2307,7 +2288,6 @@
 #col-right-ad,
 #colAd,
 #columnAd,
-#comic_reader + #adDisabledBtn,
 #comiis_xizi_gg02,
 #commentAdWrapper,
 #commentTopAd,
@@ -2327,12 +2307,10 @@
 #connatix-moveable,
 #connatix_placeholder_desktop,
 #container > #main.site-main > div > div > a[href^="/"][href$="/"] > img,
-#container > .sectionBanner,
 #container-ad,
 #content-ad,
 #content-ad-side,
-#content-ads{display:none!important}
-
+#content-ads,
 #content-adver,
 #content-contentad,
 #content-header-ad,
@@ -2356,7 +2334,8 @@
 #content_mpu,
 #contentad,
 #contentads,
-#contextad,
+#contextad{display:none!important}
+
 #contextual-ads,
 #contextual-ads-block,
 #contextualad,
@@ -2374,7 +2353,6 @@
 #customAd,
 #customAds,
 #customad,
-#dbgg,
 #ddb_fluid_native_ddb_0,
 #desktop-ad-top,
 #desktop-sidebar-ad,
@@ -2432,8 +2410,7 @@
 #dfp-rectangle1,
 #dfp-ros-res-header_container,
 #dfp-tlb,
-#dfp-top-banner{display:none!important}
-
+#dfp-top-banner,
 #dfpAd,
 #dfp_ad_mpu,
 #dfp_ads_4,
@@ -2448,7 +2425,6 @@
 #dfrads-widget-3,
 #dfrads-widget-6,
 #dfrads-widget-7,
-#dgf_pc,
 #diads,
 #dianomiNewsBlock,
 #dict-adv,
@@ -2459,7 +2435,8 @@
 #displayAdSet,
 #display_ad,
 #displayad_carousel,
-#displayad_rectangle,
+#displayad_rectangle{display:none!important}
+
 #div-ad-1x1,
 #div-ad-bottom,
 #div-ad-flex,
@@ -2533,8 +2510,7 @@
 #downdiv > .downcode,
 #downloadAd,
 #download_ad,
-#download_ads{display:none!important}
-
+#download_ads,
 #dragads,
 #ds-mpu,
 #dsStoryAd,
@@ -2560,10 +2536,10 @@
 #events-adv-side1,
 #events-adv-side2,
 #events-adv-side3,
-#events-adv-side4,
+#events-adv-side4{display:none!important}
+
 #events-adv-side5,
 #events-adv-side6,
-#everydayadv_mask,
 #exoAd,
 #externalAd,
 #ezmob_footer,
@@ -2607,7 +2583,6 @@
 #footAdArea,
 #footAds,
 #footad,
-#footer-ad,
 #footer-ad-728,
 #footer-ad-block,
 #footer-ad-box,
@@ -2634,8 +2609,7 @@
 #footerAdBox,
 #footerAdDiv,
 #footerAdWrap,
-#footerAdd{display:none!important}
-
+#footerAdd,
 #footerAds,
 #footerAdsPlacement,
 #footerAdvert,
@@ -2663,9 +2637,9 @@
 #footerads,
 #footeradsbox,
 #footeradvert,
-#forum-top-ad-bar,
+#forum-top-ad-bar{display:none!important}
+
 #frameAd,
-#frameS8CyqB,
 #frmSponsAds,
 #front-ad-cont,
 #front-page-ad,
@@ -2677,7 +2651,6 @@
 #ft-ads,
 #fucku.col-md-8,
 #full_banner_ad,
-#fuo_top_float,
 #fwAdBox,
 #fwdevpDiv1,
 #fwdevpDiv2,
@@ -2735,8 +2708,7 @@
 #google-ads-container,
 #google-ads-header,
 #google-adsense,
-#google-adwords{display:none!important}
-
+#google-adwords,
 #google-afc,
 #google-dfp-bottom,
 #google-dfp-top,
@@ -2766,7 +2738,8 @@
 #google_ads_box,
 #google_ads_frame,
 #google_ads_frame1_anchor,
-#google_ads_frame2_anchor,
+#google_ads_frame2_anchor{display:none!important}
+
 #google_ads_frame3_anchor,
 #google_ads_frame4_anchor,
 #google_ads_frame5_anchor,
@@ -2809,7 +2782,6 @@
 #halfPageAd,
 #half_page_ad_300x600,
 #halfpagead,
-#haoxinqing_me_img,
 #head-ad,
 #head-ad-text-wrap,
 #head-ad-timer,
@@ -2836,8 +2808,7 @@
 #header-ad-wrapper,
 #header-ad2,
 #header-ads,
-#header-ads-container{display:none!important}
-
+#header-ads-container,
 #header-ads-holder,
 #header-ads-wrapper,
 #header-adsense,
@@ -2868,7 +2839,8 @@
 #headerTopAd,
 #header_ad_728,
 #header_ad_728_90,
-#header_ad_banner,
+#header_ad_banner{display:none!important}
+
 #header_ad_block,
 #header_ad_container,
 #header_ad_leaderboard,
@@ -2907,11 +2879,6 @@
 #headingAd,
 #headline_ad,
 #hearst-autos-ad-wrapper,
-#hellobox > .mylist,
-#hengfu > #jiukan,
-#hengfu1.banner,
-#hengfu2.banner,
-#hfad,
 #hgiks-middle,
 #hgiks-top,
 #hj-right-aside[style="float: right;"],
@@ -2937,8 +2904,7 @@
 #home_mpu,
 #home_sidebar_ad,
 #home_top_right_ad,
-#homeheaderad{display:none!important}
-
+#homeheaderad,
 #homepage-ad,
 #homepage-adbar,
 #homepage-footer-ad,
@@ -2974,7 +2940,8 @@
 #horizontal_ad_top,
 #horizontalad,
 #horizontalads,
-#hours_ad,
+#hours_ad{display:none!important}
+
 #houseAd,
 #hovered_sponsored,
 #hp-header-ad,
@@ -3038,8 +3005,7 @@
 #innerpage-ad,
 #instant_ad,
 #insticator-container,
-#instoryad{display:none!important}
-
+#instoryad,
 #int-ad,
 #int_ad,
 #interads,
@@ -3075,7 +3041,8 @@
 #iqadtile8,
 #iqadtile9,
 #iqadtile99,
-#islandAd,
+#islandAd{display:none!important}
+
 #islandAdPan,
 #islandAdPane,
 #islandAdPane2,
@@ -3102,7 +3069,6 @@
 #jwplayer_contextual_player_div,
 #kargo-player,
 #kfpopupDiv,
-#ks > .DaKuang,
 #kt_player > a[target="_blank"],
 #kt_player > div[style$="display: block;"][style*="inset: 0px;"],
 #large-ads,
@@ -3139,8 +3105,7 @@
 #leaderAdContainer,
 #leaderAdContainerOuter,
 #leaderBoardAd,
-#leader_ad{display:none!important}
-
+#leader_ad,
 #leader_board_ad,
 #leaderad,
 #leaderad_section,
@@ -3177,7 +3142,8 @@
 #leftAdCol,
 #leftAdContainer,
 #leftAdMessage,
-#leftAdSpace,
+#leftAdSpace{display:none!important}
+
 #leftAd_fmt,
 #leftAd_rdr,
 #leftAds,
@@ -3190,7 +3156,6 @@
 #leftCouplet,
 #leftFloat + #rightFloat,
 #leftFloat1 + #rightFloat1,
-#leftFloat[style="z-index: 999; position: fixed; left: 0px; bottom: 0px;"],
 #leftGoogleAds,
 #leftTopAdWrapper,
 #left_ad,
@@ -3202,10 +3167,8 @@
 #left_bg_ad,
 #left_block_ads,
 #left_couple,
-#left_couplet.close_discor,
 #left_down_float_ad,
 #left_float + #right_float,
-#left_float.close_discor,
 #left_float_ad,
 #left_global_adspace,
 #left_side_ads,
@@ -3218,7 +3181,6 @@
 #leftcolumnad,
 #leftforumad,
 #leftrail_dynamic_ad_wrapper,
-#lefttd.lefttd,
 #lg-banner-ad,
 #ligatus,
 #ligatus_adv,
@@ -3240,8 +3202,7 @@
 #logoAd2,
 #logo_ad,
 #long-ad,
-#long-ad-space{display:none!important}
-
+#long-ad-space,
 #long-bottom-ad-wrapper,
 #longAdSpace,
 #longAdWrap,
@@ -3268,6 +3229,8 @@
 #lt-ad-radio,
 #m-banner-bannerAd,
 #magneturlpost + .movie + .movie[style="padding:12px; margin-top:15px"],
+#main #sad,
+#main > .nv-ad,
 #main-ad,
 #main-advert,
 #main-side-container.bg-gray-100.space-y-2,
@@ -3280,8 +3243,8 @@
 #main_ads,
 #main_content_ad,
 #main_rec_ad,
-#main_top_ad,
-#mainbody:nth-child(5) > .mylist,
+#main_top_ad{display:none!important}
+
 #mainui-ads,
 #mapAdsSwiper,
 #mapAdvert,
@@ -3310,8 +3273,6 @@
 #medrec_top_ad,
 #medrectad,
 #medrectangle_banner,
-#menu + #topBox,
-#menu + script + #topBox,
 #menuad,
 #menubarad,
 #mgb-container > #mgb,
@@ -3341,8 +3302,7 @@
 #middle-ad,
 #middleAd,
 #middle_ad,
-#middle_ads{display:none!important}
-
+#middle_ads,
 #middle_mpu,
 #middlead,
 #middleads,
@@ -3384,7 +3344,8 @@
 #mpuAdvert,
 #mpuContainer,
 #mpuDiv,
-#mpuInContent,
+#mpuInContent{display:none!important}
+
 #mpuSecondary,
 #mpuSlot,
 #mpuWrapper,
@@ -3419,9 +3380,7 @@
 #native-ads-placeholder,
 #native_ad2,
 #native_ads,
-#nav + .slider-spons,
 #nav-ad-container,
-#nav-home > .coment-bottom,
 #navAdBanner,
 #nav_ad,
 #nav_ad_728_mid,
@@ -3442,8 +3401,7 @@
 #nk_ad_top,
 #notify_ad,
 #ntvads,
-#olfullad{display:none!important}
-
+#olfullad,
 #openx-text-ad,
 #openx-widget,
 #original_taboola,
@@ -3487,7 +3445,8 @@
 #pagebottomAd,
 #pagination-advert,
 #panel-ad,
-#panelAd,
+#panelAd{display:none!important}
+
 #panel_ad1,
 #panoAdBlock,
 #partner-ad,
@@ -3507,14 +3466,7 @@
 #pgAdWrapper,
 #ph_ad,
 #photo--content-title-bottomx--foot,
-#piao_div_0[style*="width:140px;"],
-#piao_div_1[style*="width:140px;"],
-#piao_div_2[style*="width:140px;"],
-#piao_div_3[style*="width:140px;"],
-#piao_div_4[style*="width:140px;"],
-#piao_div_5[style*="width:140px;"],
 #pk-status-message,
-#play[style="padding: 10px;"] > a[href*=".xmcdn.com"],
 #player-advert,
 #player-advertising,
 #player-below-advert,
@@ -3522,17 +3474,12 @@
 #player-midrollAd,
 #playerAd,
 #playerAdsRight,
-#playerAdvLayer,
-#playerJsvLayer.jsv-layer,
 #player_ad,
 #player_ads,
-#player_banner[style*="fixed;"],
 #player_middle_ad,
 #player_pause > .tip + a[target="_blank"],
-#player_pause[style^="position"] > a[target="_blank"],
 #player_top_ad,
 #playerad,
-#playlistbtn > a[href$=".html"],
 #pop.div_pop,
 #pop_ad,
 #popadv_popmask,
@@ -3543,8 +3490,7 @@
 #popup.t,
 #popupAd,
 #popupBottomAd,
-#popup_ad_wrapper{display:none!important}
-
+#popup_ad_wrapper,
 #popupadunit,
 #possible_taboola,
 #post-ad,
@@ -3584,12 +3530,10 @@
 #print_ads,
 #printads,
 #privateads,
-#projectpostbody > a[target="_blank"],
 #promo-ad,
 #promoAds,
 #promoFloatAd,
 #promo_ads,
-#propagandaInsert[style="display: flex;"],
 #ptcmsad1,
 #pub468x60,
 #pub728x90,
@@ -3602,7 +3546,8 @@
 #pushdownAdWrapper,
 #pushdown_ad,
 #pusher-ad,
-#pvadscontainer,
+#pvadscontainer{display:none!important}
+
 #qinav_a1,
 #qj960a,
 #qj960b,
@@ -3643,9 +3588,7 @@
 #related_ads_box,
 #removeAdsSidebar,
 #removeadlink,
-#reportPop,
-#responsive-ad{display:none!important}
-
+#responsive-ad,
 #responsive-ad-sidebar-container,
 #responsive_ad,
 #responsivead,
@@ -3704,7 +3647,8 @@
 #rightSideAdvert,
 #right_Ads2,
 #right_ad,
-#right_ad_1,
+#right_ad_1{display:none!important}
+
 #right_ad_2,
 #right_ad_box,
 #right_ad_container,
@@ -3725,9 +3669,7 @@
 #right_column_adverts,
 #right_couple,
 #right_couple + #left_float,
-#right_couplet.close_discor,
 #right_down_float_ad,
-#right_float.close_discor,
 #right_player_ad,
 #right_side_ad,
 #right_sidebar_ads,
@@ -3745,11 +3687,9 @@
 #rightads,
 #rightads300x250,
 #rightadsarea,
-#rightbar-ad{display:none!important}
-
+#rightbar-ad,
 #rightbar_ad,
 #rightcol_sponsorad,
-#rightd.rightd,
 #rightgoogleads,
 #rightrail-ad,
 #rightrail_bottom_ddb_0,
@@ -3763,7 +3703,6 @@
 #rip[href*=".taobao.com"],
 #rm-adslot-bigsizebanner_1,
 #rm-adslot-contentad_1,
-#rm-float3,
 #rotating_ad,
 #rotatingads,
 #row-ad,
@@ -3772,7 +3711,6 @@
 #sc-superman-ad,
 #scroll-ad,
 #scroll_ad,
-#search > a[href="/top1.html"],
 #search-ad,
 #search-ads1,
 #search-google-ads,
@@ -3810,7 +3748,8 @@
 #sideAdArea,
 #sideAdLarge,
 #sideAdSmall,
-#sideAdSub,
+#sideAdSub{display:none!important}
+
 #sideAds,
 #sideBannerAd,
 #sideBar-ads,
@@ -3846,8 +3785,7 @@
 #sidebar-ads-narrow,
 #sidebar-ads-wide,
 #sidebar-ads-wrapper,
-#sidebar-adspace{display:none!important}
-
+#sidebar-adspace,
 #sidebar-adv,
 #sidebar-advertise-text,
 #sidebar-advertisement,
@@ -3911,7 +3849,8 @@
 #site_bottom_ad_div,
 #site_content_ad_div,
 #site_top_ad,
-#site_wrap_ad,
+#site_wrap_ad{display:none!important}
+
 #sitead,
 #sitefocus.focus,
 #skin-ad,
@@ -3947,8 +3886,7 @@
 #skyscraper_advert,
 #skyscraperadblock,
 #skyscrapper-ad,
-#slashboxes > .deals-rail{display:none!important}
-
+#slashboxes > .deals-rail,
 #slideAd,
 #slide_ad,
 #slidead,
@@ -4012,7 +3950,8 @@
 #sponsor_header,
 #sponsor_link,
 #sponsor_no,
-#sponsor_posts,
+#sponsor_posts{display:none!important}
+
 #sponsor_right,
 #sponsored-ads,
 #sponsored-footer,
@@ -4048,8 +3987,7 @@
 #sponsored_label,
 #sponsored_link_bottom,
 #sponsored_links,
-#sponsored_native_ad{display:none!important}
-
+#sponsored_native_ad,
 #sponsoredad,
 #sponsoredlinks,
 #sponsorfeature,
@@ -4113,7 +4051,8 @@
 #story-ad,
 #story-bottom-ad,
 #story-side-1-container.min-w-mrec,
-#story-side-2-container.min-w-mrec,
+#story-side-2-container.min-w-mrec{display:none!important}
+
 #story3-container.py-2.bg-gray-100,
 #story4-container.py-2.bg-gray-100,
 #story5-container.py-2.bg-gray-100,
@@ -4126,7 +4065,6 @@
 #storyad2,
 #stripadv,
 #subheaderAd,
-#swtleft[style^="position:fixed;"],
 #syad.visible-xs,
 #syad1,
 #syad2,
@@ -4149,8 +4087,7 @@
 #taboola-below-article-thumbnails-mg,
 #taboola-below-article-thumbnails-new,
 #taboola-below-article-thumbnails-photo,
-#taboola-below-article-thumbnails-v2{display:none!important}
-
+#taboola-below-article-thumbnails-v2,
 #taboola-below-disco-board,
 #taboola-below-forum-thumbnails,
 #taboola-below-homepage-thumbnails-2,
@@ -4193,7 +4130,6 @@
 #tdAds,
 #td_adunit2,
 #td_sponsorAd,
-#td_tpc > .ads,
 #teaser1[style^="width:autopx;"],
 #teaser2[style^="width:autopx;"],
 #teaser3[style="width: 100%;text-align: center;display: scroll;position:fixed;bottom: 0;margin: 0 auto;z-index: 103;"],
@@ -4216,8 +4152,8 @@
 #textsponsor,
 #tile-ad,
 #tileAds,
-#timedfuo,
-#tmInfiniteAd,
+#tmInfiniteAd{display:none!important}
+
 #toaster_ad,
 #top-ad,
 #top-ad-area,
@@ -4249,9 +4185,7 @@
 #top-banner-ad-browser,
 #top-buy-sell-ads,
 #top-dfp,
-#top-gg-container,
-#top-head-ad{display:none!important}
-
+#top-head-ad,
 #top-leaderboard-ad,
 #top-left-ad,
 #top-middle-add,
@@ -4319,10 +4253,10 @@
 #top_adv,
 #top_advert,
 #top_advert_box,
-#top_advertise,
+#top_advertise{display:none!important}
+
 #top_advertising,
 #top_banner_ads,
-#top_box > a[onclick^="javascript"],
 #top_container_ad,
 #top_google_ads,
 #top_mpu,
@@ -4351,8 +4285,7 @@
 #topadcontainer,
 #topaddwide,
 #topadleft,
-#topadone{display:none!important}
-
+#topadone,
 #topadplaceholder,
 #topadright,
 #topads-spacer,
@@ -4388,7 +4321,6 @@
 #topsponsorads,
 #topsponsored,
 #toptb + div[align="center"],
-#toptd.toptd,
 #toptextad,
 #towerAdContainer,
 #towerad,
@@ -4397,7 +4329,6 @@
 #tripadvisor-ad,
 #txtAdHeader,
 #ultimedia_wrapper,
-#undertd.undertd,
 #upper-ads,
 #upperMpu,
 #upperRightAds,
@@ -4423,11 +4354,11 @@
 #video-adv-wrapper,
 #video-advert,
 #video-embed-ads,
-#video-in-player-ad,
+#video-in-player-ad{display:none!important}
+
 #video-side-adv,
 #video-sponsor-links,
 #video-under-player-ad,
-#videoADPIC,
 #videoAd,
 #videoAdContainer,
 #videoAdvert,
@@ -4439,7 +4370,6 @@
 #video_embed_ads,
 #video_hor_bot_ads,
 #video_overlay_ad,
-#video_playr_side.video_playr_sider.videoplayerside,
 #videoad,
 #videoads,
 #viewAd1,
@@ -4452,8 +4382,7 @@
 #weather-ad,
 #weather_sponsor,
 #weatherad,
-#welcome_ad{display:none!important}
-
+#welcome_ad,
 #wg_ads,
 #wgtAd,
 #whitepaper-ad,
@@ -4486,7 +4415,6 @@
 #wrapAd,
 #wrapAdRight,
 #wrapCommentAd,
-#wrapper > .topad,
 #wrapper-AD_G,
 #wrapper-AD_L,
 #wrapper-AD_L2,
@@ -4527,7 +4455,8 @@
 .ADInfo,
 .ADLeader,
 .ADMiddle1,
-.ADPod,
+.ADPod{display:none!important}
+
 .ADServer,
 .ADStyle,
 .ADTop,
@@ -4535,7 +4464,6 @@
 .ADVFLEX_250,
 .ADV_Mobile,
 .AD_2,
-.AD_TAC_BOX,
 .AD_area,
 .ADbox,
 .ADmid,
@@ -4553,8 +4481,7 @@
 .Ad-Inner,
 .Ad-adhesive,
 .Ad-hor-height,
-.Ad-label{display:none!important}
-
+.Ad-label,
 .Ad-leaderboard,
 .Ad.Leaderboard,
 .Ad300,
@@ -4629,7 +4556,8 @@
 .Advert300x250,
 .AdvertContainer,
 .AdvertWrapper,
-.AdvertisementAfterHeader,
+.AdvertisementAfterHeader{display:none!important}
+
 .AdvertisementAfterPost,
 .AdvertisementAsidePost,
 .AdvertisementText,
@@ -4654,8 +4582,7 @@
 .BOX_Ad,
 .BOX_LeadAd,
 .Banner300x250,
-.Banner468X60{display:none!important}
-
+.Banner468X60,
 .BeOpWidget,
 .BigBoxAd,
 .BigBoxAdLabel,
@@ -4730,7 +4657,8 @@
 .ListicleAdRow,
 .MPUHolder,
 .MPUad,
-.MPUstyled__MPUWrapper-sc-100o0l7-0,
+.MPUstyled__MPUWrapper-sc-100o0l7-0{display:none!important}
+
 .MPUstyled__MPUWrapper-sc-1cdmm4p-0,
 .MacPlayer > #play-pause,
 .MapLayout_BottomAd,
@@ -4755,8 +4683,7 @@
 .Page-ad,
 .PageTopAd,
 .PcSideBarAd,
-.PencilAd{display:none!important}
-
+.PencilAd,
 .PostAdvertisementBeforePost,
 .PostSidebarAd,
 .Post__ad,
@@ -4831,7 +4758,8 @@
 .TopAdL,
 .TopAdR,
 .TopAds,
-.TopBannerAd,
+.TopBannerAd{display:none!important}
+
 .TopBannerstyled__Wrapper-sc-x2ypns-0,
 .TopRightRadvertisement,
 .Top_Ad,
@@ -4856,8 +4784,7 @@
 ._SummaryPageHeaderAdView,
 ._SummaryPageSidebarStickyAdView,
 ._ads,
-._ads-full{display:none!important}
-
+._ads-full,
 ._ap_adrecover_ad,
 ._ap_apex_ad,
 ._articleAdvert,
@@ -4890,8 +4817,6 @@
 .a_sxp,
 .a_sxpb,
 .aab-post,
-.aasd-text,
-.aasdwa,
 .ab-ad_placement-article,
 .ablock300,
 .ablock468,
@@ -4904,6 +4829,7 @@
 .ac-lre-player-ph,
 .ac-lre-wrapper,
 .ac_adbox,
+.acg-adv-show,
 .acm-ad-tag-unit,
 .ad--300,
 .ad--300x250,
@@ -4933,7 +4859,8 @@
 .ad--content,
 .ad--content-ad,
 .ad--dart,
-.ad--desktop,
+.ad--desktop{display:none!important}
+
 .ad--displayed,
 .ad--droite_basse,
 .ad--droite_haute,
@@ -4957,8 +4884,7 @@
 .ad--medium-rectangle,
 .ad--medium_rectangle,
 .ad--medium_rectangle_outstream,
-.ad--mediumrectangle{display:none!important}
-
+.ad--mediumrectangle,
 .ad--mid,
 .ad--mid-content,
 .ad--mobile,
@@ -5034,7 +4960,8 @@
 .ad-300-block,
 .ad-300-dummy,
 .ad-300-flex,
-.ad-300-x-250,
+.ad-300-x-250{display:none!important}
+
 .ad-300250,
 .ad-300X250,
 .ad-300X250-body,
@@ -5058,8 +4985,7 @@
 .ad-6,
 .ad-600,
 .ad-600-h,
-.ad-635x40{display:none!important}
-
+.ad-635x40,
 .ad-7,
 .ad-728,
 .ad-728-90,
@@ -5135,8 +5061,8 @@
 .ad-ban,
 .ad-banner-2,
 .ad-banner-250x600,
-.ad-banner-300,
-.ad-banner-300x250,
+.ad-banner-300{display:none!important}
+
 .ad-banner-5,
 .ad-banner-6,
 .ad-banner-728x90,
@@ -5159,8 +5085,7 @@
 .ad-banner-wrapper,
 .ad-banners,
 .ad-bar,
-.ad-bar-header{display:none!important}
-
+.ad-bar-header,
 .ad-bb,
 .ad-before-header,
 .ad-below,
@@ -5237,7 +5162,8 @@
 .ad-break-item,
 .ad-breaker,
 .ad-breakout,
-.ad-browse-rectangle,
+.ad-browse-rectangle{display:none!important}
+
 .ad-bt,
 .ad-btn,
 .ad-btn-heading,
@@ -5260,8 +5186,7 @@
 .ad-cen,
 .ad-cen2,
 .ad-cen3,
-.ad-centered{display:none!important}
-
+.ad-centered,
 .ad-centering,
 .ad-chartbeatwidget,
 .ad-choices,
@@ -5338,7 +5263,8 @@
 .ad-curtain,
 .ad-custom-size,
 .ad-d,
-.ad-decoration,
+.ad-decoration{display:none!important}
+
 .ad-defer,
 .ad-desktop,
 .ad-desktop-in-content,
@@ -5361,8 +5287,7 @@
 .ad-dog__cnx-container,
 .ad-dog__ratio-16x9,
 .ad-dt,
-.ad-dx_wrp{display:none!important}
-
+.ad-dx_wrp,
 .ad-e,
 .ad-engage,
 .ad-entity-container,
@@ -5439,7 +5364,8 @@
 .ad-height-600,
 .ad-here,
 .ad-hide-mobile,
-.ad-hideable,
+.ad-hideable{display:none!important}
+
 .ad-hldr-tmc,
 .ad-ho,
 .ad-hold,
@@ -5449,7 +5375,6 @@
 .ad-home-leaderboard-placeholder,
 .ad-home-right,
 .ad-homeleaderboard,
-.ad-homepage,
 .ad-homepage-1,
 .ad-homepage-2,
 .ad-homepage-one,
@@ -5462,8 +5387,7 @@
 .ad-hpto,
 .ad-identifier,
 .ad-iframe,
-.ad-iframe-container{display:none!important}
-
+.ad-iframe-container,
 .ad-in-content,
 .ad-in-content-300,
 .ad-in-post,
@@ -5541,7 +5465,8 @@
 .ad-links-text,
 .ad-list-desktop,
 .ad-loaded,
-.ad-loader,
+.ad-loader{display:none!important}
+
 .ad-location,
 .ad-location-container,
 .ad-lock,
@@ -5563,8 +5488,7 @@
 .ad-masthead,
 .ad-masthead-1,
 .ad-masthead-left,
-.ad-mb{display:none!important}
-
+.ad-mb,
 .ad-med,
 .ad-med-rec,
 .ad-med-rect,
@@ -5642,7 +5566,8 @@
 .ad-packs,
 .ad-page-leader,
 .ad-page-medium,
-.ad-page-setting,
+.ad-page-setting{display:none!important}
+
 .ad-pagehead,
 .ad-panel-wrap,
 .ad-panel__container,
@@ -5664,10 +5589,9 @@
 .ad-place-holder,
 .ad-placeholder--mpu,
 .ad-placeholder-leaderboard,
-.ad-placeholder-wrapper{display:none!important}
-
+.ad-placeholder-wrapper,
 .ad-placeholder-wrapper-dynamic,
-.ad-placeholder:not(#filter_ads_by_classname):not(#detect_ad_empire):not(#detect):not(.adsbox),
+.ad-placeholder:not(#detect, #detect_ad_empire, #filter_ads_by_classname, .adsbox),
 .ad-placeholder__inner,
 .ad-placement-left,
 .ad-placement-right,
@@ -5743,7 +5667,8 @@
 .ad-result,
 .ad-rev-content,
 .ad-rh,
-.ad-right,
+.ad-right{display:none!important}
+
 .ad-right-down,
 .ad-right-header,
 .ad-right-top,
@@ -5765,8 +5690,7 @@
 .ad-s4-block,
 .ad-s5-block,
 .ad-sample,
-.ad-script-processed{display:none!important}
-
+.ad-script-processed,
 .ad-scroll,
 .ad-scrollpane,
 .ad-search-grid,
@@ -5844,7 +5768,8 @@
 .ad-slot-placeholder,
 .ad-slot-rail,
 .ad-slot-replies,
-.ad-slot-replies-header,
+.ad-slot-replies-header{display:none!important}
+
 .ad-slot-responsive,
 .ad-slot-sidebar,
 .ad-slot-sidebar-b,
@@ -5866,8 +5791,7 @@
 .ad-small-2,
 .ad-smallBP,
 .ad-sp,
-.ad-space{display:none!important}
-
+.ad-space,
 .ad-space-mpu-box,
 .ad-space-topbanner,
 .ad-spacing,
@@ -5945,7 +5869,8 @@
 .ad-top-featured,
 .ad-top-in,
 .ad-top-lboard,
-.ad-top-left,
+.ad-top-left{display:none!important}
+
 .ad-top-mobile,
 .ad-top-mpu,
 .ad-top-padding,
@@ -5967,8 +5892,7 @@
 .ad-truvid,
 .ad-two,
 .ad-twos,
-.ad-txt{display:none!important}
-
+.ad-txt,
 .ad-txt-red,
 .ad-type,
 .ad-type-branding,
@@ -6046,7 +5970,8 @@
 .ad-wrapper-with-text,
 .ad-wrapper__ad-slug,
 .ad-xs-title,
-.ad-zone-ajax,
+.ad-zone-ajax{display:none!important}
+
 .ad.addon,
 .ad.bottomrect,
 .ad.box,
@@ -6068,8 +5993,7 @@
 .ad.middlerect,
 .ad.module,
 .ad.monsterboard,
-.ad.netboard{display:none!important}
-
+.ad.netboard,
 .ad.post-area,
 .ad.promotion,
 .ad.rectangle,
@@ -6147,7 +6071,8 @@
 .ad250right,
 .ad250wrap,
 .ad250x250,
-.ad250x300,
+.ad250x300{display:none!important}
+
 .ad260,
 .ad260x60,
 .ad284x134,
@@ -6169,8 +6094,7 @@
 .ad300px,
 .ad300shows,
 .ad300top,
-.ad300w{display:none!important}
-
+.ad300w,
 .ad300x100,
 .ad300x120,
 .ad300x150,
@@ -6248,7 +6172,8 @@
 .ad728cont,
 .ad728h,
 .ad728top,
-.ad728x90-1,
+.ad728x90-1{display:none!important}
+
 .ad728x90-2,
 .ad728x90box,
 .ad728x90btf,
@@ -6257,6 +6182,7 @@
 .ad990x130,
 .ad990x90,
 .adAlert,
+.adArea,
 .adAreaLC,
 .adAreaNative,
 .adAreaTopTitle,
@@ -6270,8 +6196,7 @@
 .adBkgd,
 .adBlockBottom,
 .adBlockSpacer,
-.adBlockSpot{display:none!important}
-
+.adBlockSpot,
 .adBorder,
 .adBorders,
 .adBox-small,
@@ -6312,7 +6237,6 @@
 .adContTop,
 .adContainer1,
 .adContainerSide,
-.adContainer[style="margin-top: -5px"],
 .adContentAd,
 .adContour,
 .adCopy,
@@ -6337,9 +6261,6 @@
 .adGlobalHeader,
 .adGoogle,
 .adGroup,
-.adHF,
-.adHF3,
-.adHF6,
 .adHalfPage,
 .adHead,
 .adHeader,
@@ -6352,7 +6273,8 @@
 .adHed,
 .adHeight200,
 .adHeight270,
-.adHeight280,
+.adHeight280{display:none!important}
+
 .adHeight313,
 .adHeight600,
 .adHolder2,
@@ -6371,8 +6293,7 @@
 .adImgIM,
 .adInArticle,
 .adInContent,
-.adInfo{display:none!important}
-
+.adInfo,
 .adInitRemove,
 .adInner,
 .adInnerLeftBottom,
@@ -6453,7 +6374,8 @@
 .adRectangle-pos-small,
 .adRectangleBanner,
 .adRectangleUnit,
-.adRemove,
+.adRemove{display:none!important}
+
 .adRenderer,
 .adRendererInfinite,
 .adResponsive,
@@ -6467,13 +6389,11 @@
 .adSKY,
 .adSection,
 .adSenceImagePush,
-.adSense,
 .adSense-header,
 .adSepDiv,
 .adServer,
 .adSeven,
-.adSide{display:none!important}
-
+.adSide,
 .adSideBarMPU,
 .adSideBarMPUTop,
 .adSidebarButtons,
@@ -6555,7 +6475,8 @@
 .adVideo2,
 .adVl,
 .adVplaceholder,
-.adWarning,
+.adWarning{display:none!important}
+
 .adWebBoard,
 .adWideSkyscraper,
 .adWideSkyscraperRight,
@@ -6573,8 +6494,7 @@
 .ad_0,
 .ad_1000_125,
 .ad_120x60,
-.ad_120x600{display:none!important}
-
+.ad_120x600,
 .ad_120x90,
 .ad_125,
 .ad_130x90,
@@ -6656,7 +6576,8 @@
 .ad__placeholder,
 .ad__rectangle,
 .ad__section-border,
-.ad__sidebar,
+.ad__sidebar{display:none!important}
+
 .ad__space,
 .ad__sticky,
 .ad__template,
@@ -6674,8 +6595,7 @@
 .ad_banner2,
 .ad_banner_2,
 .ad_banner_250x250,
-.ad_banner_468{display:none!important}
-
+.ad_banner_468,
 .ad_banner_728,
 .ad_banner_728x90_inner,
 .ad_banner_border,
@@ -6757,7 +6677,8 @@
 .ad_element,
 .ad_embed,
 .ad_feature,
-.ad_float,
+.ad_float{display:none!important}
+
 .ad_floating_box,
 .ad_fluid,
 .ad_footer,
@@ -6775,8 +6696,7 @@
 .ad_halfpage,
 .ad_hd,
 .ad_head,
-.ad_head_rectangle{display:none!important}
-
+.ad_head_rectangle,
 .ad_header,
 .ad_header_top,
 .ad_headerbanner,
@@ -6858,7 +6778,8 @@
 .ad_pagebody,
 .ad_panel,
 .ad_paragraphs_desktop_container,
-.ad_partner,
+.ad_partner{display:none!important}
+
 .ad_partners,
 .ad_pause,
 .ad_pc,
@@ -6876,8 +6797,7 @@
 .ad_promo,
 .ad_promo1,
 .ad_promo_spacer,
-.ad_push{display:none!important}
-
+.ad_push,
 .ad_rec,
 .ad_rect,
 .ad_rectangle,
@@ -6959,7 +6879,8 @@
 .ad_textlink_box,
 .ad_thread,
 .ad_thumbnail_header,
-.ad_title_small,
+.ad_title_small{display:none!important}
+
 .ad_tlb,
 .ad_to_list,
 .ad_top1,
@@ -6977,8 +6898,7 @@
 .ad_topshop,
 .ad_tower,
 .ad_trailer_header,
-.ad_trick_header{display:none!important}
-
+.ad_trick_header,
 .ad_trick_left,
 .ad_ttl,
 .ad_two,
@@ -7060,7 +6980,8 @@
 .adblk,
 .adblock-bottom,
 .adblock-header,
-.adblock-header1,
+.adblock-header1{display:none!important}
+
 .adblock-main,
 .adblock-popup,
 .adblock-top,
@@ -7078,8 +6999,7 @@
 .adborderbottom,
 .adbordertop,
 .adbot,
-.adbot_postbit{display:none!important}
-
+.adbot_postbit,
 .adbot_showthread,
 .adbottom,
 .adbottomright,
@@ -7161,7 +7081,8 @@
 .adcon,
 .adcont,
 .adcontainer-Leaderboard,
-.adcontainer-Rectangle,
+.adcontainer-Rectangle{display:none!important}
+
 .adcontainer2,
 .adcontainer_big,
 .adcontainer_footer,
@@ -7178,9 +7099,7 @@
 .addarearight,
 .addbanner,
 .addboxRight,
-.addddddwarp,
-.addisclaimer{display:none!important}
-
+.addisclaimer,
 .adds2,
 .adds300x250,
 .adds620x90,
@@ -7263,7 +7182,8 @@
 .adlabel3,
 .adlabelleft,
 .adlarge,
-.adlarger,
+.adlarger{display:none!important}
+
 .adlateral,
 .adlayer,
 .adleader,
@@ -7280,8 +7200,7 @@
 .adlistcss,
 .adloaded,
 .adlsot,
-.admain{display:none!important}
-
+.admain,
 .adman,
 .admarker,
 .admaster,
@@ -7353,7 +7272,6 @@
 .adrotate_widgets,
 .adrotatediv,
 .adrule,
-.ads > #video_playr_sider,
 .ads > a > img[src*=".sinaimg."],
 .ads--bottom-spacing,
 .ads--desktop,
@@ -7365,7 +7283,8 @@
 .ads--super,
 .ads--top,
 .ads-1,
-.ads-120x600,
+.ads-120x600{display:none!important}
+
 .ads-125,
 .ads-160x600,
 .ads-160x600-outer,
@@ -7381,8 +7300,7 @@
 .ads-320-50,
 .ads-320x250,
 .ads-336x280,
-.ads-468{display:none!important}
-
+.ads-468,
 .ads-728,
 .ads-728-90,
 .ads-728by90,
@@ -7445,7 +7363,6 @@
 .ads-container-250,
 .ads-custom,
 .ads-decorator,
-.ads-desktop,
 .ads-div,
 .ads-el,
 .ads-end-content,
@@ -7467,7 +7384,8 @@
 .ads-here,
 .ads-hints,
 .ads-holder,
-.ads-home,
+.ads-home{display:none!important}
+
 .ads-homepage-2,
 .ads-horizontal,
 .ads-horizontal-banner,
@@ -7482,8 +7400,7 @@
 .ads-leaderboard-border,
 .ads-leaderboard-panel,
 .ads-leaderbord,
-.ads-line{display:none!important}
-
+.ads-line,
 .ads-list,
 .ads-long,
 .ads-main,
@@ -7568,7 +7485,8 @@
 .ads-top-center,
 .ads-top-content,
 .ads-top-fixed,
-.ads-top-home,
+.ads-top-home{display:none!important}
+
 .ads-top-left,
 .ads-top-main,
 .ads-top-right,
@@ -7583,8 +7501,7 @@
 .ads-widget,
 .ads-widget-content,
 .ads-widget-content-wrap,
-.ads-widget-link{display:none!important}
-
+.ads-widget-link,
 .ads-wrap,
 .ads-wrapper,
 .ads-wrapper-top,
@@ -7669,7 +7586,8 @@
 .adsInner,
 .adsLabel,
 .adsLibrary,
-.adsLine,
+.adsLine{display:none!important}
+
 .adsMPU,
 .adsMag,
 .adsMarker,
@@ -7684,8 +7602,7 @@
 .adsRectangleMedium,
 .adsRight,
 .adsRow,
-.adsSecond{display:none!important}
-
+.adsSecond,
 .adsSectionRL,
 .adsSpacing,
 .adsSticky,
@@ -7770,7 +7687,8 @@
 .ads_holder,
 .ads_home,
 .ads_horizontal,
-.ads_inview,
+.ads_inview{display:none!important}
+
 .ads_item,
 .ads_label,
 .ads_lb,
@@ -7785,8 +7703,7 @@
 .ads_medrect,
 .ads_middle,
 .ads_middle-container,
-.ads_middle_container{display:none!important}
-
+.ads_middle_container,
 .ads_mobile,
 .ads_mobile_vert,
 .ads_mpu,
@@ -7871,7 +7788,8 @@
 .adsbyadop,
 .adsbyexoclick,
 .adsbyexoclick-wrapper,
-.adsbygalaksion,
+.adsbygalaksion{display:none!important}
+
 .adsbygoogle-box,
 .adsbygoogle-wrapper,
 .adsbygoogle2,
@@ -7886,8 +7804,7 @@
 .adsclick,
 .adscontent250,
 .adscontentcenter,
-.adscontntad{display:none!important}
-
+.adscontntad,
 .adscreen,
 .adsdelivery,
 .adsdesktop,
@@ -7972,7 +7889,8 @@
 .adsense_mpu,
 .adsense_rectangle,
 .adsense_results,
-.adsense_right,
+.adsense_right{display:none!important}
+
 .adsense_sidebar,
 .adsense_sidebar_top,
 .adsense_single,
@@ -7987,8 +7905,7 @@
 .adsensemobile,
 .adsenvelope,
 .adsep,
-.adserve_728{display:none!important}
-
+.adserve_728,
 .adserverBox,
 .adserver_zone,
 .adserverad,
@@ -8073,7 +7990,8 @@
 .adsmall,
 .adsmaller,
 .adsmalltext,
-.adsmanag,
+.adsmanag{display:none!important}
+
 .adsmbody,
 .adsmedrect,
 .adsmedrectright,
@@ -8088,8 +8006,7 @@
 .adsoptimal-slot,
 .adsother,
 .adspace,
-.adspace-300x600{display:none!important}
-
+.adspace-300x600,
 .adspace-336x280,
 .adspace-728x90,
 .adspace-MR,
@@ -8174,7 +8091,8 @@
 .adtext_horizontal,
 .adtext_onwhite,
 .adtext_vertical,
-.adtext_white,
+.adtext_white{display:none!important}
+
 .adtextleft,
 .adtextright,
 .adthrive-ad,
@@ -8189,8 +8107,7 @@
 .adtile,
 .adtips,
 .adtips1,
-.adtoggle{display:none!important}
-
+.adtoggle,
 .adtop-border,
 .adtops,
 .adtower,
@@ -8269,14 +8186,14 @@
 .adv-dvb,
 .adv-format-1,
 .adv-full-width,
-.adv-g1,
 .adv-google,
 .adv-gpt-desktop-wrapper,
 .adv-gpt-wrapper-desktop,
 .adv-halfpage,
 .adv-header,
 .adv-holder,
-.adv-in-body,
+.adv-in-body{display:none!important}
+
 .adv-inset,
 .adv-intext,
 .adv-intext-label,
@@ -8290,8 +8207,7 @@
 .adv-mobile-wrapper,
 .adv-mpu,
 .adv-outer,
-.adv-p{display:none!important}
-
+.adv-p,
 .adv-right,
 .adv-right-300,
 .adv-rotator,
@@ -8330,7 +8246,6 @@
 .adv728x90,
 .advBottom,
 .advBottomHome,
-.advInfoElem,
 .advLeaderboard,
 .advRightBig,
 .advSquare,
@@ -8378,7 +8293,8 @@
 .adv_side2,
 .adv_sidebar,
 .adv_title,
-.adv_top,
+.adv_top{display:none!important}
+
 .adv_txt,
 .adv_under_menu,
 .advads-background,
@@ -8391,8 +8307,7 @@
 .advads_ad_widget-2,
 .advads_ad_widget-21,
 .advads_ad_widget-3,
-.advads_ad_widget-4{display:none!important}
-
+.advads_ad_widget-4,
 .advads_ad_widget-5,
 .advads_ad_widget-8,
 .advads_ad_widget-9,
@@ -8479,7 +8394,8 @@
 .advert-panel,
 .advert-placeholder,
 .advert-placeholder-wrapper,
-.advert-preview-wrapper,
+.advert-preview-wrapper{display:none!important}
+
 .advert-right,
 .advert-row,
 .advert-section,
@@ -8492,8 +8408,7 @@
 .advert-slider,
 .advert-spot-container,
 .advert-sticky-wrapper,
-.advert-stub{display:none!important}
-
+.advert-stub,
 .advert-text,
 .advert-three,
 .advert-title,
@@ -8580,7 +8495,8 @@
 .advert_note,
 .advert_pos,
 .advert_small,
-.advert_span,
+.advert_span{display:none!important}
+
 .advert_text,
 .advert_title,
 .advert_top,
@@ -8593,8 +8509,7 @@
 .adverthome,
 .adverticum_container,
 .adverticum_content,
-.advertis{display:none!important}
-
+.advertis,
 .advertis-left,
 .advertis-right,
 .advertise-1,
@@ -8634,7 +8549,6 @@
 .advertisement-300,
 .advertisement-300x250,
 .advertisement-background,
-.advertisement-banner,
 .advertisement-bottom,
 .advertisement-box,
 .advertisement-card,
@@ -8682,7 +8596,8 @@
 .advertisementImg,
 .advertisementLabel,
 .advertisementPanel,
-.advertisementRotate,
+.advertisementRotate{display:none!important}
+
 .advertisementSection,
 .advertisementSmall,
 .advertisementText,
@@ -8694,8 +8609,7 @@
 .advertisement__label,
 .advertisement__leaderboard,
 .advertisement__wrapper,
-.advertisement_box{display:none!important}
-
+.advertisement_box,
 .advertisement_container,
 .advertisement_footer,
 .advertisement_header,
@@ -8783,7 +8697,8 @@
 .advertismentContainer,
 .advertismentContent,
 .advertismentText,
-.advertisment_bar,
+.advertisment_bar{display:none!important}
+
 .advertisment_caption,
 .advertisment_full,
 .advertisment_notice,
@@ -8795,8 +8710,7 @@
 .advertleft,
 .advertlink,
 .advertnotice,
-.advertop{display:none!important}
-
+.advertop,
 .advertorial-2,
 .advertorial-block,
 .advertorial-image,
@@ -8884,7 +8798,8 @@
 .adwrapper1,
 .adwrapper948,
 .adwrappercls,
-.adwrappercls1,
+.adwrappercls1{display:none!important}
+
 .adx-300x250-container,
 .adx-300x600-container,
 .adx-ads,
@@ -8896,8 +8811,7 @@
 .adz-horiz-ext,
 .adz2,
 .adz728x90,
-.adzbanner{display:none!important}
-
+.adzbanner,
 .adzone,
 .adzone-footer,
 .adzone-preview,
@@ -8936,7 +8850,6 @@
 .ajaxads,
 .ajdg_bnnrwidgets,
 .ajdg_grpwidgets,
-.alert_windows > .q-card__actions > a,
 .alice-adslot,
 .alice-root-header-ads__ad--top,
 .align.Ad,
@@ -8986,7 +8899,8 @@
 .apd-home,
 .apd-right,
 .ape-ads-container,
-.apexAd,
+.apexAd{display:none!important}
+
 .apiAds,
 .aplvideo,
 .app > .app_tj,
@@ -8994,11 +8908,9 @@
 .app_ad_unit,
 .app_advertising_skyscraper,
 .app_nexus_banners_common,
-.appdownload_ad + .hider,
 .appguide-wrap[onclick*="bcebos.com"],
 .ar-header-m-ad,
-.arc-ad-wrapper{display:none!important}
-
+.arc-ad-wrapper,
 .arcAdsBox,
 .arcAdsContainer,
 .arcad-block-container,
@@ -9018,7 +8930,6 @@
 .artAd,
 .artAdInner,
 .art_ads,
-.artad,
 .artcl_ad_dsk,
 .article--ad,
 .article--content-ad,
@@ -9089,7 +9000,8 @@
 .article_ad_top,
 .article_adbox,
 .article_ads_banner,
-.article_bottom-ads,
+.article_bottom-ads{display:none!important}
+
 .article_bottom_ad,
 .article_google-ad,
 .article_google_ads,
@@ -9098,8 +9010,7 @@
 .article_mpu,
 .article_tower_ad,
 .articlead,
-.articleads{display:none!important}
-
+.articleads,
 .articles-ad-block,
 .artnet-ads-ad,
 .artplayer-plugin-ads,
@@ -9190,7 +9101,8 @@
 .banner-ad-image,
 .banner-ad-inner,
 .banner-ad-label,
-.banner-ad-large,
+.banner-ad-large{display:none!important}
+
 .banner-ad-pos,
 .banner-ad-row,
 .banner-ad-section,
@@ -9199,8 +9111,7 @@
 .banner-ad-wrap,
 .banner-ad-wrapper,
 .banner-ad2,
-.banner-ads-right{display:none!important}
-
+.banner-ads-right,
 .banner-ads-sidebar,
 .banner-adsense,
 .banner-adv,
@@ -9212,9 +9123,8 @@
 .banner-adverts,
 .banner-asd__title,
 .banner-buysellads,
-.banner-cctv-A2,
-.banner-cctv-Topping,
 .banner-img > .pbl,
+.banner-slot-wrap[style^="margin-top:8px;margin-bottom:"],
 .banner-sponsorship,
 .banner-top-ads,
 .banner120x600,
@@ -9292,7 +9202,8 @@
 .bbccom_advert,
 .bcom_ad,
 .bdyp-sygg-ul,
-.before-header-ad,
+.before-header-ad{display:none!important}
+
 .before-injected-ad,
 .below-ad-border,
 .below-article-ad-sidebar,
@@ -9300,11 +9211,9 @@
 .belowMastheadWrapper,
 .belowNavAds,
 .below_ads,
-.below_game_ad{display:none!important}
-
+.below_game_ad,
 .below_nav_ad_wrap,
 .below_player_ad,
-.bg > img[src*=".meituan.net"],
 .bg-ad-gray,
 .bg-ads,
 .bg-ads-space,
@@ -9394,15 +9303,15 @@
 .block-dfp-blocks,
 .block-doubleclick_ads,
 .block-fusion-ads,
-.block-google-admanager,
+.block-google-admanager{display:none!important}
+
 .block-openads,
 .block-openx,
 .block-quartz-ads,
 .block-reklama,
 .block-simpleads,
 .block-skyscraper-ad,
-.block-sponsored-links{display:none!important}
-
+.block-sponsored-links,
 .block-the-dfp,
 .block-wrap-ad,
 .block-yt-ads,
@@ -9438,6 +9347,7 @@
 .bn_ads,
 .bnr_ad,
 .body-ad,
+.body-adblock,
 .body-ads,
 .bodyAd,
 .body_ad,
@@ -9489,21 +9399,17 @@
 .bottom_banner_ad,
 .bottom_banner_advert_text,
 .bottom_bar_ads,
-.bottom_fixed > #imgs_link4,
 .bottom_left_advert,
 .bottom_mengcheng_ad_wrap,
 .bottom_right_ad,
 .bottom_rightad,
 .bottom_side_ad,
-.bottom_sponsor,
+.bottom_sponsor{display:none!important}
+
 .bottom_sticky_ad,
 .bottomad,
 .bottomads,
-.bottomads + .leftd,
 .bottomadvert,
-.bottomd + .leftd,
-.bottomd > .closebox2{display:none!important}
-
 .botton_advertisement,
 .box-ad,
 .box-ad-middle,
@@ -9563,13 +9469,11 @@
 .brn-ads-box,
 .brn-ads-mobile-container,
 .brn-ads-sticky-wrapper,
-.broadcastMe[style="width: 1200px;"],
 .broker-ad,
 .browse-ad-container,
 .browsi-ad,
 .bs-sneaker-container,
 .btm_ad,
-.btn.btn-success.text-white[href*=".com:"],
 .btn_ad,
 .bump-ad,
 .bunyad-ad,
@@ -9601,10 +9505,10 @@
 .c-ad-flex,
 .c-ad-fluid,
 .c-ad-placeholder,
-.c-ad-size2,
-.c-ad-size3,
-.c-adDisplay{display:none!important}
+.c-ad-size2{display:none!important}
 
+.c-ad-size3,
+.c-adDisplay,
 .c-adDisplay_container,
 .c-adOmnibar,
 .c-adSense,
@@ -9686,7 +9590,6 @@
 .centeradv,
 .centered-ad,
 .ceo_ads,
-.cfa_popup,
 .ch-ad-item,
 .channel--ad,
 .channel-ad,
@@ -9703,9 +9606,9 @@
 .chat-right-ad,
 .chat-sysbroadcast-ad,
 .chat-top-ad,
-.chitika-ad,
-.ck-anyclips{display:none!important}
+.chitika-ad{display:none!important}
 
+.ck-anyclips,
 .ck-anyclips-article,
 .cl-ad-billboard,
 .clAdPlacementAnchorWrapper,
@@ -9730,7 +9633,6 @@
 .col-ad-hidden,
 .col-has-ad,
 .col-line-ad,
-.col-md-10 > .banner-table-block,
 .col2-ads,
 .colAd,
 .colBoxAdframe,
@@ -9754,7 +9656,6 @@
 .comment_ad,
 .comment_ad_box,
 .commercialAd,
-.common-topad,
 .common_ad,
 .companion-ad,
 .companion-ads,
@@ -9766,8 +9667,6 @@
 .component-outbrain,
 .components-Ad-___Ad__ad,
 .con_ads,
-.con_search + #carousel-example-generic[style^="max-width: 1170px;"],
-.con_section > .da,
 .conch-ads-box,
 .connatix,
 .connatix-container,
@@ -9777,12 +9676,10 @@
 .connatix-wysiwyg-container,
 .consoleAd,
 .cont-ad,
-.container + .container > .warp > .cate,
 .container .t-img-box:first-child,
 .container > #dhshtml,
 .container > .index-ad,
 .container > .slide-baidu,
-.container > a[href^="http"] > .ads,
 .container--ad,
 .container--ads,
 .container--ads-leaderboard-atf,
@@ -9805,18 +9702,17 @@
 .container__ad,
 .container__box--ads,
 .container_ad,
-.container_publicidad{display:none!important}
-
+.container_publicidad,
 .containerads,
 .containeradvertising,
 .contains-ad,
 .contains-advertisment,
-.content > #dhxhtml,
+.content > #dhxhtml{display:none!important}
+
 .content > .dds_w,
 .content > .module > .small-icon-container > a.small-icon-div[target="_blank"],
 .content > .myads,
 .content > .small-icon-container > a.small-icon-div[target="_blank"],
-.content > a > .topline,
 .content--right-ads,
 .content-ad-article,
 .content-ad-box,
@@ -9891,7 +9787,6 @@
 .contextual_ad_unit,
 .corner-gg,
 .cornerad,
-.couplet_9cb0d,
 .coupletad,
 .cpmstarHeadline,
 .cpmstarText,
@@ -9906,15 +9801,15 @@
 .ct-advertising-footer,
 .ct-bottom-ads,
 .ct_ad,
-.ct_ampad{display:none!important}
-
+.ct_ampad,
 .cta-ad,
 .cube-ad,
 .cube_ad,
 .cube_ads,
 .cui-pt-item[data-qhb],
 .custom-ad-area,
-.custom-ad-container,
+.custom-ad-container{display:none!important}
+
 .custom-ads,
 .custom-advert-banner,
 .custom-sticky-ad-container,
@@ -9937,6 +9832,8 @@
 .dabf > .ng-star-inserted,
 .dac__banner__wrapper,
 .daily-adlabel,
+.dappier-ad-chain,
+.dappier-ads-top,
 .dart-ad,
 .dart-ad-content,
 .dart-ad-grid,
@@ -9956,6 +9853,7 @@
 .dcmads,
 .dd-ad,
 .dd-ad-container,
+.dd-dialog-wrapper .response__promoted,
 .ddd.ng-star-inserted,
 .deckAd,
 .deckads,
@@ -10007,12 +9905,12 @@
 .dfp-ad-tags,
 .dfp-ad-top-wrapper,
 .dfp-ad-unit,
-.dfp-ad-widget{display:none!important}
-
+.dfp-ad-widget,
 .dfp-ads-ad-article-middle,
 .dfp-ads-embedded,
 .dfp-adspot,
-.dfp-article-ad,
+.dfp-article-ad{display:none!important}
+
 .dfp-banner,
 .dfp-banner-slot,
 .dfp-billboard-wrapper,
@@ -10108,12 +10006,12 @@
 .divTopArticleAd,
 .div_advertisement,
 .divad1,
-.divad2{display:none!important}
-
+.divad2,
 .divad3,
 .divads,
 .divider-ad,
-.divider-advert,
+.divider-advert{display:none!important}
+
 .divider-full-width-ad,
 .divider-taboola,
 .divider_ad,
@@ -10150,7 +10048,6 @@
 .dtads-slot,
 .dual-ads,
 .dualAds,
-.duilian > .leftd,
 .dyn-sidebar-ad,
 .dynamic-ads,
 .dynamicAdvertContainer,
@@ -10179,10 +10076,8 @@
 .ecosia-ads,
 .eddy-adunit,
 .editor_ad,
-.edtj,
 .eg-ad,
 .eg-custom-ad,
-.eis_muad,
 .element--ad,
 .element-ad,
 .element-adplace,
@@ -10209,15 +10104,15 @@
 .entry-bottom-ads,
 .entry-top-ad,
 .entryAd,
-.entry_ad{display:none!important}
-
+.entry_ad,
 .entryad,
 .error > #qqs,
 .etn-ad-text,
 .eu-advertisment1,
 .event_fullscreen_gg_modal,
 .evo-ads-widget,
-.evolve-ad,
+.evolve-ad{display:none!important}
+
 .ex_pu_iframe,
 .exco-container,
 .exo_wrapper,
@@ -10280,7 +10175,6 @@
 .fixed-ad-bottom,
 .fixed-ads,
 .fixed-bottom-ad,
-.fixed-bottom.jsv.jsv-g1,
 .fixed-sidebar-ad,
 .fixedAds,
 .fixedLeftAd,
@@ -10296,8 +10190,6 @@
 .flashadd,
 .flex-ad,
 .flex-posts-ads,
-.flex-row > #propagandaLeft,
-.flex-row > #propagandaRight,
 .flexAd,
 .flexAds,
 .flexContentAd,
@@ -10310,8 +10202,7 @@
 .float-adv-right-bottom,
 .float-adv-right-top,
 .float-left12 > .div-list,
-.floatAd{display:none!important}
-
+.floatAd,
 .float_bot_right,
 .floatad,
 .floatads,
@@ -10321,7 +10212,8 @@
 .floating-ads,
 .floating-advert,
 .floatingAds,
-.fly-ad,
+.fly-ad{display:none!important}
+
 .fly-ads-chapter-page,
 .fm-badge-ad,
 .fnadvert,
@@ -10411,8 +10303,7 @@
 .fp-right-ad-zone,
 .fp_ad_text,
 .fp_adv-box,
-.frAd{display:none!important}
-
+.frAd,
 .frame_adv,
 .framead,
 .freestar-ad-container,
@@ -10422,10 +10313,10 @@
 .frn_adbox,
 .front-ad,
 .front_ad,
-.frontads,
+.frontads{display:none!important}
+
 .frontendAd,
 .frontone_ad,
-.frontpageAdvM,
 .frontpage__article--ad,
 .frontpage_ads,
 .fsAdContainer,
@@ -10433,6 +10324,7 @@
 .fs_ads,
 .fsrads,
 .ft-ad,
+.ftad-ct,
 .full-ad-wrapper,
 .full-ads,
 .full-adv,
@@ -10470,7 +10362,6 @@
 .g-advertisement-block,
 .g1-ads,
 .g1-advertisement,
-.g1_wz > .g1_tp,
 .g2-adsense,
 .g3-adsense,
 .gAdMTable,
@@ -10512,8 +10403,7 @@
 .gallery-ad-overlay,
 .gallery-adslot-top,
 .gallery-injectedAd,
-.gallery-sidebar-ad{display:none!important}
-
+.gallery-sidebar-ad,
 .gallery-slide-ad,
 .galleryAds,
 .galleryLeftAd,
@@ -10524,7 +10414,8 @@
 .galleryad,
 .galleryads,
 .gam-ad,
-.gam-ad-hz-bg,
+.gam-ad-hz-bg{display:none!important}
+
 .gam_ad_slot,
 .game-ads,
 .game-category-ads,
@@ -10554,18 +10445,15 @@
 .gg_canvas,
 .gg_full,
 .gg_pc,
-.gg_tp,
 .ggad,
 .gggpost-above,
 .ggl_ads_row,
 .ggl_txt_ads,
 .ggpost-below,
 .ggtop,
-.ggw,
 .giant_pushbar_ads_l,
 .glacier-ad,
 .globalAd,
-.global_video_bottom_dbtc,
 .gnm-ad-unit,
 .gnm-ad-unit-container,
 .gnm-ad-zones,
@@ -10613,8 +10501,7 @@
 .google-ads-right,
 .google-ads-sidebar,
 .google-ads-widget,
-.google-ads-wrapper{display:none!important}
-
+.google-ads-wrapper,
 .google-adsense,
 .google-advert-sidebar,
 .google-afc-wrapper,
@@ -10628,7 +10515,8 @@
 .google-sponsored-links,
 .google468,
 .googleAd,
-.googleAdBox,
+.googleAdBox{display:none!important}
+
 .googleAdContainer,
 .googleAdSearch,
 .googleAdSense,
@@ -10666,7 +10554,6 @@
 .googleafc,
 .gotoclick[adv_id],
 .gpAds,
-.gpost-below,
 .gpt-ad,
 .gpt-ad-container,
 .gpt-ad-sidebar-wrap,
@@ -10714,8 +10601,7 @@
 .gsAd,
 .gtm-ad-slot,
 .guanggaoBox,
-.guide__row--fixed-ad{display:none!important}
-
+.guide__row--fixed-ad,
 .guj-ad--placeholder,
 .gujAd,
 .guruin-ads,
@@ -10730,7 +10616,8 @@
 .h_Ads,
 .h_ad,
 .half-ad,
-.half-page-ad,
+.half-page-ad{display:none!important}
+
 .half-page-ad-1,
 .half-page-ad-2,
 .halfPageAd,
@@ -10743,12 +10630,12 @@
 .happy-under-player,
 .has-adslot,
 .hasAD,
-.hbp > .wp_banner,
 .hdr-ad,
 .hdr-ads,
 .hdrAd,
 .hdr_ad,
 .head-ad,
+.head-adblock,
 .head-ads,
 .head-banner468,
 .head-top-ads,
@@ -10815,8 +10702,7 @@
 .headerAdspace,
 .headerAdvert,
 .headerAdvertisement,
-.headerTextAd{display:none!important}
-
+.headerTextAd,
 .headerTopAd,
 .headerTopAds,
 .header__ad,
@@ -10831,7 +10717,8 @@
 .header_ads-container,
 .header_ads_box,
 .header_adspace,
-.header_advert,
+.header_advert{display:none!important}
+
 .header_advertisement,
 .header_advertisment,
 .header_leaderboard_ad,
@@ -10853,6 +10740,7 @@
 .hero-ad-slot,
 .hero-advert,
 .heroAd,
+.hg-ssp-slot,
 .hidden-ad,
 .hidden-text + .ad-container,
 .hide-ad,
@@ -10916,8 +10804,7 @@
 .horiAd,
 .horiz_adspace,
 .horizontal-ad,
-.horizontal-ad-container{display:none!important}
-
+.horizontal-ad-container,
 .horizontal-ad-holder,
 .horizontal-ad-wrapper,
 .horizontal-ad2,
@@ -10931,7 +10818,8 @@
 .horizontalAdText,
 .horizontalAdvert,
 .horizontal_Fullad,
-.horizontal_ad,
+.horizontal_ad{display:none!important}
+
 .horizontal_adblock,
 .horizontal_ads,
 .hortad,
@@ -10939,6 +10827,7 @@
 .house-ad,
 .house-ad-small,
 .house-ad-unit,
+.house-ad-wrapper,
 .house-ads,
 .houseAd,
 .houseAd1,
@@ -10960,6 +10849,7 @@
 .iframe-ad,
 .iframe-ads,
 .iframeAds,
+.ii-snigel-billboard,
 .image-advertisement,
 .image-container > a[href*=".yangkeduo.com"],
 .imageAd,
@@ -11017,8 +10907,7 @@
 .index_right_ad,
 .indexad2,
 .indexad3,
-.indexad4{display:none!important}
-
+.indexad4,
 .indexnews-ad,
 .inf-onclickvideo-adbox,
 .inf-onclickvideo-container,
@@ -11030,7 +10919,8 @@
 .inline-ad-card,
 .inline-ad-container,
 .inline-ad-desktop,
-.inline-ad-placeholder,
+.inline-ad-placeholder{display:none!important}
+
 .inline-ad-text,
 .inline-ad-wrap,
 .inline-ad-wrapper,
@@ -11118,8 +11008,7 @@
 .is-sticky-ad,
 .isAd,
 .isAdPage,
-.isad_box{display:none!important}
-
+.isad_box,
 .ise-ad,
 .island-ad,
 .islandAd,
@@ -11131,10 +11020,10 @@
 .item-ad,
 .item-ad-leaderboard,
 .item-advertising,
-.item-container-ad,
+.item-container-ad{display:none!important}
+
 .itemAdvertise,
 .item_ads,
-.itopbar + .container,
 .itsanad,
 .j-ad,
 .jLinkSponsored,
@@ -11143,7 +11032,6 @@
 .jav-nav + .bcpic2,
 .jg-ad-5,
 .jg-ad-970,
-.jingqun_tu,
 .jobbioapp,
 .jobs-ad-box,
 .jobs-ad-marker,
@@ -11206,8 +11094,6 @@
 .jsAdSlot,
 .js_adContainer,
 .js_ad_wrapper,
-.jsv > .mobile-adv,
-.jsv-layer > .image > a[href^="http"],
 .jsx-adcontainer,
 .jw-ad,
 .jw-ad-block,
@@ -11215,18 +11101,12 @@
 .jw-ad-media-container,
 .jw-ad-visible,
 .jwPlayer--floatingContainer,
-.ka-flo,
 .kakao_ad_area,
 .keen_ad,
 .kiwi-ad-wrapper-300x250,
-.kiwi-ad-wrapper-728x90{display:none!important}
-
+.kiwi-ad-wrapper-728x90,
 .kiwi-ad-wrapper-950x80,
-.kjk-flo,
-.kkb-href,
-.kkm-href,
 .ksads,
-.kuandu > .bottommob,
 .kumpulads-post,
 .kumpulads-side,
 .kwizly-psb-ad,
@@ -11241,7 +11121,8 @@
 .labelads,
 .largeAd,
 .largeRectangleAd,
-.largeUnitAd,
+.largeUnitAd{display:none!important}
+
 .large_ad,
 .lastads,
 .latest-ad,
@@ -11320,8 +11201,7 @@
 .leftColumnAd,
 .left_300_ad,
 .left_ad,
-.left_ad_160{display:none!important}
-
+.left_ad_160,
 .left_ad_areas,
 .left_ad_box,
 .left_ad_container,
@@ -11339,11 +11219,11 @@
 .leftbar_ad2,
 .leftbarads,
 .leftbottomads,
-.leftd + .rightd,
 .leftnavad,
 .leftrighttopad,
 .leftsidebar_ad,
-.lefttopad1,
+.lefttopad1{display:none!important}
+
 .legacy-ads,
 .legion_primiswrapper,
 .leo-container .ssr1,
@@ -11356,7 +11236,6 @@
 .lightad,
 .lijit-ad,
 .linead,
-.link > .image[src*=".qhimg.com/"],
 .linkAD,
 .linkAds,
 .link_ad,
@@ -11372,8 +11251,6 @@
 .listing-page-ad,
 .listingAd,
 .listings_ad,
-.listok > a > img[src*=".alicdn.com"][width="980"][height="80"],
-.listok > a > img[style^="width:980px;height:"],
 .lite-page-ad,
 .live-ad,
 .lng-ad,
@@ -11421,13 +11298,11 @@
 .m-dfp-ad-text,
 .m-header-ad,
 .m-in-content-ad,
-.m-in-content-ad-row{display:none!important}
-
+.m-in-content-ad-row,
 .m-jac-ad,
 .m-sponsored,
 .m1-ads-placeholder,
 .m1-header-ad,
-.m1938-container,
 .m_ad,
 .m_ad1,
 .m_ad300,
@@ -11443,16 +11318,14 @@
 .main-ad,
 .main-ad-container,
 .main-ad-gallery,
-.main-ad-l,
-.main-ad-r,
-.main-ad-r + .topad,
 .main-add-sec,
 .main-ads,
 .main-advert,
 .main-advertising,
 .main-column-ad,
-.main-container > #dhxhtml,
-.main-content > .a2b3,
+.main-container > #dhxhtml{display:none!important}
+
+.main-content > .ad-shell,
 .main-footer-ad,
 .main-header-ad,
 .main-header__ad-wrapper,
@@ -11462,7 +11335,6 @@
 .mainLeftAd,
 .mainLinkAd,
 .mainRightAd,
-.main[style="border:#7D8C8E solid 1px;height: 23px;"],
 .main_ad,
 .main_adbox,
 .main_ads,
@@ -11492,7 +11364,6 @@
 .mastheadAds,
 .masthead__ad,
 .match-ad,
-.mbads,
 .mc-column-Taboola,
 .mc_floating_ad,
 .mc_text_ads_box,
@@ -11522,8 +11393,7 @@
 .menuAd,
 .menutab_ad,
 .message_ads,
-.meta-ad{display:none!important}
-
+.meta-ad,
 .meta_ad,
 .metabet-sponsored,
 .meteored-ads,
@@ -11554,7 +11424,8 @@
 .middleAdLeft,
 .middleAdMid,
 .middleAdRight,
-.middleAdWrapper,
+.middleAdWrapper{display:none!important}
+
 .middleAds,
 .middleBannerAd,
 .middle_AD,
@@ -11622,9 +11493,7 @@
 .mobileadbig,
 .mobileadunit,
 .mobilesideadverts,
-.mod + #bottomBox,
-.mod-ad{display:none!important}
-
+.mod-ad,
 .mod-adblock,
 .mod-ads,
 .mod-google-ads,
@@ -11656,10 +11525,8 @@
 .module-player > .dds_w,
 .module-rectangleads,
 .module-sponsored-ads,
-.module-tglist > .tg-normal-box,
-.module-ttlist.tt_w-2,
-.module-yylist.tg_w,
-.module-zerg,
+.module-zerg{display:none!important}
+
 .moduleAd,
 .moduleAdSpot,
 .moduleAdvert,
@@ -11724,8 +11591,7 @@
 .mrecAds,
 .mrec_advert,
 .mrf-adv,
-.mrf-adv__wrapper{display:none!important}
-
+.mrf-adv__wrapper,
 .msg-ad,
 .msgad,
 .mt-ad-container,
@@ -11743,16 +11609,11 @@
 .mvp_ad_widget,
 .mw-ad,
 .my-ads,
-.my-cat.my-cat-header,
 .myAds,
 .myAdsGroup,
 .my__container__ad,
-.mylist + #topthree,
-.mylist > a > img[width^="9"][height="80"],
 .myui-extra + .noticetext,
 .n1ad-center-300,
-.nQIAj,
-.nQIAj1,
 .narrow_ad_unit,
 .narrow_ads,
 .national_ad,
@@ -11765,7 +11626,8 @@
 .native-adv,
 .native-advts,
 .native-leaderboard-ad,
-.native-sidebar-ad,
+.native-sidebar-ad{display:none!important}
+
 .native.ad,
 .nativeAd,
 .native_ad,
@@ -11778,6 +11640,7 @@
 .nav-adWrapper,
 .nav-ads,
 .nav-area + .wrapper .tuiguang,
+.nav-link[name="temp_ad_adcontrol"],
 .navbar-ad-section,
 .navbar-ads,
 .navbar-header-ad,
@@ -11825,8 +11688,7 @@
 .node_ad_wrapper,
 .nordvpn-popup + .sidebar-vpn,
 .normalAds,
-.normal_ads{display:none!important}
-
+.normal_ads,
 .normalad,
 .northad,
 .not-an-ad-header,
@@ -11865,7 +11727,8 @@
 .o-ad-banner-top,
 .o-ad-container,
 .o-advert,
-.o-listing__ad,
+.o-listing__ad{display:none!important}
+
 .o-site-header__advert,
 .oad-ad,
 .oas-ad,
@@ -11926,8 +11789,7 @@
 .outbrain_skybox,
 .outbrainad,
 .outbrainbox,
-.outer-ad-container{display:none!important}
-
+.outer-ad-container,
 .outer-ad-unit-wrapper,
 .outerAdWrapper,
 .outerAds,
@@ -11966,7 +11828,8 @@
 .page-break-ad,
 .page-footer-ad,
 .page-header-ad,
-.page-header_ad,
+.page-header_ad{display:none!important}
+
 .page-top-ads,
 .page-wwads,
 .pageAd,
@@ -11981,7 +11844,6 @@
 .pageTopAd,
 .page__top-ad-wrapper,
 .pagead_3,
-.pagecon + .ad1,
 .pagepusheradATF,
 .pages__ad,
 .pane-ad-pane,
@@ -12027,8 +11889,7 @@
 .penci-google-adsense-1,
 .penci-promo-link,
 .penci_list_bannner_widget,
-.pencil-ad{display:none!important}
-
+.pencil-ad,
 .pencil-ad-container,
 .pencil-ad-section,
 .pencil_ad,
@@ -12051,7 +11912,6 @@
 .ph-ad,
 .photo-ad,
 .photo-ad-pad,
-.photo-two > a[onclick^="_czc."],
 .photoAd,
 .photoad,
 .phpads_container,
@@ -12064,14 +11924,13 @@
 .placeholderAd,
 .plain-ad,
 .plainAd,
-.player + .sponsor,
 .player-ad,
 .player-ad-overlay,
 .player-ads,
 .player-ads2,
 .player-bottom-gg,
-.player-box > .rm-two > a[target="_blank"],
-.player-box > [style*="flex; justify"],
+.player-box > .rm-two > a[target="_blank"]{display:none!important}
+
 .player-box-main > .rm-one > a[start-time],
 .player-info > .recommend-two.recommend-list,
 .player-news > .news-list,
@@ -12079,15 +11938,12 @@
 .player-rm-float,
 .player-rma > a[target="_blank"],
 .player-tl > a[target="_blank"],
-.player-tt-rm.rm-list,
-.player-tt-rmm,
 .player-under-ad,
 .playerAd,
 .playerAdv,
 .player_ad,
 .player_ad2,
 .player_ad_box,
-.player_ggw,
 .playerad,
 .playerdads,
 .playtop.col-pd,
@@ -12114,6 +11970,7 @@
 .pop.pop-bottom,
 .pop[style="right: 10px;"],
 .popup + .shortcuts-m-overlay,
+.popup-banner-ad,
 .popup-box-ads,
 .position-ads,
 .post-ad,
@@ -12128,8 +11985,7 @@
 .post-advertisement,
 .post-load-ad,
 .post-news-ad,
-.post-sidebar-ad{display:none!important}
-
+.post-sidebar-ad,
 .post-sponsored,
 .postAd,
 .postWideAd,
@@ -12142,8 +11998,6 @@
 .postads,
 .postbit-ad,
 .poster_ad,
-.postmessage > #googleFirst,
-.postmessage > #googleSecond,
 .posts-ad,
 .pp-ad-container,
 .pp_ad_code_adtxt,
@@ -12176,7 +12030,8 @@
 .privilege-promote,
 .pro-molnk,
 .pro1-molnk,
-.product-inlist-ad,
+.product-inlist-ad{display:none!important}
+
 .profile-ad-container,
 .profile-ads-container,
 .profile__ad-wrapper,
@@ -12194,7 +12049,6 @@
 .promoted-outbrain,
 .promotionAdContainer,
 .promotionTextAd,
-.propa_bottom,
 .proper-ad-insert,
 .proper-ad-unit,
 .ps-ad,
@@ -12214,7 +12068,6 @@
 .pull_top_ad,
 .pullad,
 .purchad,
-.pure-g[onclick*="float"],
 .push--ad,
 .push-ad,
 .push-adv,
@@ -12229,8 +12082,7 @@
 .qpdb + a[href],
 .quads-ad-label,
 .quads-bg-ad,
-.quads-location{display:none!important}
-
+.quads-location,
 .queue_ad,
 .queued-ad,
 .quigo,
@@ -12266,7 +12118,6 @@
 .recentAds,
 .recent_ad_holder,
 .recipeFeatureAd,
-.recommended-grids > .file[style="margin: 5px 2px 5px 2px;"],
 .rect-ad,
 .rect-ad-1,
 .rectAd300,
@@ -12280,7 +12131,8 @@
 .rectangle-embed-ad,
 .rectangleAd,
 .rectangleAdContainer,
-.rectangle_ad,
+.rectangle_ad{display:none!important}
+
 .rectanglead,
 .rectangleads,
 .reform-top-container,
@@ -12330,8 +12182,7 @@
 .responsive-ad-outbrain,
 .responsive-ad-wrapper,
 .responsive-ads,
-.responsiveAdsense{display:none!important}
-
+.responsiveAdsense,
 .responsive_ad_top,
 .responsive_ads_468x60,
 .result-ad,
@@ -12355,7 +12206,6 @@
 .rhs_ads,
 .rhsad,
 .rhsadvert,
-.right > .content > .ads,
 .right-ad-1,
 .right-ad-2,
 .right-ad-3,
@@ -12382,7 +12232,8 @@
 .right-side-ad,
 .right-side-ads,
 .right-sidebar-box-ad,
-.right-sidebar-box-ads,
+.right-sidebar-box-ads{display:none!important}
+
 .right-sponser-ad,
 .right-top-ad,
 .right-video-dvertisement,
@@ -12431,8 +12282,7 @@
 .right_block_advert,
 .right_box_ad,
 .right_col_ad,
-.right_column_ads{display:none!important}
-
+.right_column_ads,
 .right_content_ad,
 .right_image_ad,
 .right_long_ad,
@@ -12465,12 +12315,10 @@
 .rotate-adv,
 .rotating-ad,
 .rotating-ads,
-.row > .gao-bg,
 .row-ad,
 .row-ad-leaderboard,
 .row-list.banniere,
 .row-list.native,
-.row.nav-bottom + div[style^="display: block; position: relative; width: 0px; height:"],
 .rowAd,
 .rowAds,
 .row_header_ads,
@@ -12485,7 +12333,8 @@
 .rt_ad,
 .rtcenter_game,
 .s-ad,
-.s-ads,
+.s-ads{display:none!important}
+
 .s2nContainer,
 .s_ads,
 .sadvert,
@@ -12532,8 +12381,7 @@
 .section-ad-wrapper,
 .section-ad2,
 .section-ads,
-.section-adtag{display:none!important}
-
+.section-adtag,
 .section-adv,
 .section-advertisement,
 .section-sponsor,
@@ -12542,7 +12390,6 @@
 .section_ad,
 .section_ad_left,
 .section_ads,
-.self-gg,
 .send-to-news,
 .seoAdWrapper,
 .servedAdlabel,
@@ -12587,7 +12434,8 @@
 .sideBlockAd,
 .sideBoxAd,
 .side__ad,
-.side__ad-box,
+.side__ad-box{display:none!important}
+
 .side_ad2,
 .side_ad_top,
 .side_add_wrap,
@@ -12633,8 +12481,7 @@
 .sidebar-bottom-ad,
 .sidebar-box-ad,
 .sidebar-box-ads,
-.sidebar-content-ad{display:none!important}
-
+.sidebar-content-ad,
 .sidebar-header-ads,
 .sidebar-outbrain,
 .sidebar-skyscraper-ad,
@@ -12688,7 +12535,8 @@
 .single-ad,
 .single-ad-anchor,
 .single-ad-banner,
-.single-ad-wrap,
+.single-ad-wrap{display:none!important}
+
 .single-ads,
 .single-ads-section,
 .single-bottom-ads,
@@ -12734,8 +12582,7 @@
 .sky-ad1,
 .skyAd,
 .skyAdd,
-.skyAdvert{display:none!important}
-
+.skyAdvert,
 .skyAdvert2,
 .sky_ad,
 .sky_ad_top,
@@ -12788,11 +12635,10 @@
 .smn-new-gpt-ad,
 .snippet-ad,
 .socialmedia > #middletextbanner,
-.space-y-6 > .advertising,
 .speakol-widget,
-.spinAdvert,
+.spinAdvert{display:none!important}
+
 .splashy-ad-container,
-.spon-img[src*=".alicdn."],
 .spon_link,
 .sponadbox,
 .sponlinkbox,
@@ -12835,8 +12681,7 @@
 .sponsorStrip,
 .sponsorText,
 .sponsorTitle,
-.sponsorTxt{display:none!important}
-
+.sponsorTxt,
 .sponsor_ad,
 .sponsor_ad1,
 .sponsor_ad2,
@@ -12892,7 +12737,8 @@
 .sponsoredBar,
 .sponsoredBottom,
 .sponsoredBox,
-.sponsoredContent,
+.sponsoredContent{display:none!important}
+
 .sponsoredEntry,
 .sponsoredFeature,
 .sponsoredInfo,
@@ -12936,8 +12782,7 @@
 .sponsorlink,
 .sponsorlink2,
 .sponsormsg,
-.sponsors-advertisment{display:none!important}
-
+.sponsors-advertisment,
 .sponsors-box,
 .sponsors-footer,
 .sponsors-module,
@@ -12993,7 +12838,8 @@
 .staticad,
 .sterra-ad,
 .stick-ad-container,
-.stickad,
+.stickad{display:none!important}
+
 .sticky-ad,
 .sticky-ad-bottom,
 .sticky-ad-container,
@@ -13037,15 +12883,12 @@
 .stoybday-ad,
 .str-top-ad,
 .strack_bnr,
-.strack_cli{display:none!important}
-
+.strack_cli,
 .strawberry-ads,
 .stream-ad,
 .streamAd,
 .strip-ad,
 .stripad,
-.stui-vodlist__thumb.lazyload[href^="http"][target="_blank"],
-.stui-vodlist__thumb.lazyload[href^="http"][target="_blank"] + .stui-vodlist__detail,
 .style_k8mr7b-o_O-style_uhlm2,
 .style_medTopAdsWrapper__rd6bz,
 .sub-ad,
@@ -13066,7 +12909,6 @@
 .superbanner-adcontent,
 .svg-icon + #player_pause,
 .sxAdBox,
-.t5[style="border:1px solid #a6cbe7;"] + .t[style="margin-top:8px"],
 .tab-content + .col-pd,
 .tabAd,
 .tabAds,
@@ -13097,7 +12939,8 @@
 .taboola-skip-wrapper,
 .taboola-thumbnails-container,
 .taboola-vertical,
-.taboola-widget,
+.taboola-widget{display:none!important}
+
 .taboola-wrapper,
 .taboolaArticle,
 .taboolaDiv,
@@ -13138,8 +12981,7 @@
 .teaserAdContainer,
 .teaserAdHeadline,
 .teaserList-module_nativeAdWrapper__uBhF,
-.teaser_ad{display:none!important}
-
+.teaser_ad,
 .templates_ad_placement,
 .test-adsense,
 .testAd-holder,
@@ -13195,18 +13037,16 @@
 .tile_AdBanner,
 .tile_ad,
 .tile_ad_container,
-.title > .gg,
 .title-ad,
 .tjtagmanager[data-ad_id],
 .tl-ad-container,
-.tmall_ad_container,
+.tmall_ad_container{display:none!important}
+
 .tmall_bg15,
 .tmiads,
 .tnt-ads,
 .tnt-ads-container,
 .toaster-ad,
-.tooltip > #tp,
-.top > a > .topline[src^="/photo/"],
 .top-ad-728,
 .top-ad-970x90,
 .top-ad-anchor,
@@ -13239,8 +13079,7 @@
 .top-ads-container,
 .top-ads-mobile,
 .top-ads-wrapper,
-.top-adsense{display:none!important}
-
+.top-adsense,
 .top-adsense-banner,
 .top-adspace,
 .top-adv,
@@ -13263,7 +13102,6 @@
 .top-item-ad,
 .top-leaderboard-ad,
 .top-left-ad,
-.top-meta > .moj-content,
 .top-post-ad,
 .top-post-ads,
 .top-read-ad,
@@ -13303,7 +13141,8 @@
 .topBarAd,
 .topBoxAdvertisement,
 .topLeaderboardAd,
-.topRightAd,
+.topRightAd{display:none!important}
+
 .topSponsor,
 .top_Ad,
 .top__ad,
@@ -13340,8 +13179,7 @@
 .top_bar_ad,
 .top_big_ads,
 .top_container_ad,
-.top_corner_ad{display:none!important}
-
+.top_corner_ad,
 .top_func_ad,
 .top_head_ads,
 .top_header_ad,
@@ -13368,7 +13206,6 @@
 .topadtara,
 .topadtxt,
 .topadvert,
-.topbanner + .nav + .banner,
 .topbannerAd,
 .topbar-ad-parent,
 .topbar-ad-unit,
@@ -13405,12 +13242,14 @@
 .trc_rbox,
 .trc_rbox_border_elm,
 .trc_rbox_div,
-.trc_related_container,
+.trc_related_container{display:none!important}
+
 .trc_spotlight_item,
 .trend-card-advert,
 .trend-card-advert__title,
 .tsm-ad,
 .tt_ads,
+.ttgg,
 .tw-adv-slot,
 .twavt-ads,
 .txp_ad[data-role="txpad-interact-pause"],
@@ -13419,7 +13258,6 @@
 .txtad_area,
 .txtadbox,
 .txtadvertise,
-.txtguanggao,
 .type-ad,
 .u-ads,
 .u-lazy-ad-wrapper,
@@ -13441,8 +13279,7 @@
 .vadvert,
 .van_taboola,
 .van_vid_carousel,
-.variable-ad{display:none!important}
-
+.variable-ad,
 .variableHeightAd,
 .vast-blocker,
 .vce-ad-below-header,
@@ -13465,6 +13302,7 @@
 .vf-conversation-starter__ad,
 .vf-promo-gtag,
 .vf-promo-wrapper,
+.vf-trending-articles__flex-wrapper,
 .vf3-conversations-list__promo,
 .vg-overlay-pause,
 .vi-sticky-ad,
@@ -13494,7 +13332,6 @@
 .videoPauseAd,
 .videoSideAds,
 .video_ads,
-.video_details > .banner,
 .videoad,
 .videoad-base,
 .videoad2,
@@ -13506,7 +13343,8 @@
 .view-advertisement,
 .view-advertisements,
 .view-advertorials,
-.view-adverts,
+.view-adverts{display:none!important}
+
 .view-article-inner-ads,
 .view-homepage-center-ads,
 .view-id-Advertisment,
@@ -13529,7 +13367,6 @@
 .vm-ad-horizontal,
 .vmag_medium_ad,
 .voc-ob-wrapper,
-.vodads,
 .vodl-ad__bigsizebanner,
 .vpnad,
 .vs-advert-300x250,
@@ -13540,10 +13377,7 @@
 .vw-header__ads,
 .w-ad-box,
 .w-content--ad,
-.w-full > .banner.el-carousel,
-.w100b > .m_adv,
-.wAdvert{display:none!important}
-
+.wAdvert,
 .w_AdExternal,
 .w_ad,
 .waf-ad,
@@ -13563,7 +13397,6 @@
 .weatherad,
 .web_ads,
 .well-ad,
-.wemziguanggao,
 .werbungAd,
 .wf_ad_block,
 .wfb-ad,
@@ -13611,7 +13444,8 @@
 .widget-sponsor,
 .widget-sponsor--container,
 .widget-text-ad,
-.widget-topadding,
+.widget-topadding{display:none!important}
+
 .widget-xlxba,
 .widgetAD,
 .widgetAds,
@@ -13643,8 +13477,7 @@
 .widget_adv_location,
 .widget_advads_ad_widget,
 .widget_advert,
-.widget_advert_content{display:none!important}
-
+.widget_advert_content,
 .widget_advert_widget,
 .widget_advertisement,
 .widget_advertisements,
@@ -13695,7 +13528,6 @@
 .wikia-ad,
 .wio-xbanner,
 .wordads-ad-wrapper,
-.wordurl[style="   width: 42%; float:left; text-align: center;"],
 .wp > .ad-box,
 .wp-ads-target,
 .wp-block-ad-slot,
@@ -13708,13 +13540,13 @@
 .wp_bannerize,
 .wp_bannerize_banner_box,
 .wp_bannerize_container,
-.wp_headline + .ad1,
 .wpadcenter-ad-container,
 .wpadvert,
 .wpcom_ad_wrap,
 .wpd-advertisement,
 .wpex-ads-widget,
-.wppaszone,
+.wppaszone{display:none!important}
+
 .wpvqgr-a-d-s,
 .wpx-bannerize,
 .wpx_bannerize,
@@ -13722,11 +13554,9 @@
 .wrap > #btmBox,
 .wrap-ad,
 .wrap-ads,
-.wrap.mt10.clearfix > .box.top_box,
 .wrap_boxad,
 .wrapad,
 .wrapper > #asxv,
-.wrapper > a[target="_blank"] > .ads,
 .wrapper-ad,
 .wrapper-header-ad-slot,
 .wrapper_ad,
@@ -13744,9 +13574,7 @@
 .xstui-content__acc,
 .xzad-list,
 .xzbox-gh,
-.y.mtw[style="padding: 0px 10px;"]{display:none!important}
-
-.ya-normal-box-done,
+.y.mtw[style="padding: 0px 10px;"],
 .yad-sponsored,
 .yahooad,
 .yahooads,
@@ -13769,7 +13597,6 @@
 .zeus-ad,
 .zeusAdWrapper,
 .zeusAd__container,
-.zhanzhang_tuijian_btn,
 .zmgad-full-width,
 .zmgad-right-rail,
 .zone-advertisement,
@@ -13785,9 +13612,6 @@
 AD-SLOT,
 AMP-AD,
 A[href*=".com/?Agent="],
-A[href="javascript:;"][onclick^="lksdjfrefruise"],
-A[href^="/e/public/ClickAd?adid="],
-A[onclick^="diensfeifwejwdsfwemio"],
 DFP-AD,
 IMG[onclick*="bucd.lol"],
 [class][onclick="window.location.href='/api/goapp/'"],
@@ -13806,14 +13630,12 @@ IMG[onclick*="bucd.lol"],
 [data-ad-manager-id],
 [data-ad-module],
 [data-ad-width],
-[data-asg-ins],
 [data-block-type="ad"],
 [data-cl-spot-id],
 [data-css-class="dfp-inarticle"],
 [data-d-ad-id],
 [data-desktop-ad-id],
 [data-dynamic-ads],
-[data-ez-name],
 [data-freestar-ad][id],
 [data-id^="div-gpt-ad"],
 [data-identity="adhesive-ad"],
@@ -13821,9 +13643,11 @@ IMG[onclick*="bucd.lol"],
 [data-mobile-ad-id],
 [data-rc-widget],
 [data-revive-zoneid],
+[data-shutterstock-state],
 [data-taboola-options],
 [data-template-type="nativead"],
-[data-testid="adBanner-wrapper"],
+[data-testid="adBanner-wrapper"]{display:none!important}
+
 [data-testid="ad_testID"],
 [data-testid="commercial-label-taboola"],
 [data-testid="prism-ad-wrapper"],
@@ -13838,6 +13662,7 @@ IMG[onclick*="bucd.lol"],
 [href^="https://aads.com/campaigns/"],
 [href^="https://ad.admitad.com/"],
 [href^="https://ad1.adfarm1.adition.com/"],
+[href^="https://affil.trezor.io"],
 [href^="https://affiliate.fastcomet.com/"] > img,
 [href^="https://antiagingbed.com/discount/"] > img,
 [href^="https://ap.octopuspop.com/click/"] > img,
@@ -13845,8 +13670,7 @@ IMG[onclick*="bucd.lol"],
 [href^="https://charmingdatings.life/"],
 [href^="https://clicks.affstrack.com/"] > img,
 [href^="https://glersakr.com/"],
-[href^="https://go.mavrtracktor.com/"]{display:none!important}
-
+[href^="https://go.mavrtracktor.com/"],
 [href^="https://go.xlrdr.com"],
 [href^="https://groorsoa.net/"],
 [href^="https://ilovemyfreedoms.com/landing-"],
@@ -13875,10 +13699,10 @@ IMG[onclick*="bucd.lol"],
 [id^="ad-wrap-"],
 [id^="ad_sky"],
 [id^="ad_slider"],
+[id^="google_ads_iframe_"],
 [id^="section-ad-banner"],
 [name^="google_ads_iframe"],
 [onclick*="content.ad/"],
-[style*="mi-img.com"][style*="calc"],
 a#wrapper_left_bg,
 a#wrapper_right_bg,
 a-ad,
@@ -13888,13 +13712,11 @@ a[clickmode="cpt"],
 a[data-ad_type="1"],
 a[data-oburl^="https://paid.outbrain.com/network/redir?"],
 a[data-redirect^="https://paid.outbrain.com/network/redir?"],
-a[href$=".cc:8443"],
 a[href$=".xyz:8443"],
-a[href$="/hjdt9.com"],
-a[href$="/xha77.com"],
 a[href*="&maxads="],
 a[href*=".1699ai.top"],
 a[href*=".6666ai.top"],
+a[href*=".adglare.net/"],
 a[href*=".adsrv.eacdn.com/"],
 a[href*=".bright.cn/?utm_"],
 a[href*=".cfm?domain="][href*="&fp="],
@@ -13903,20 +13725,18 @@ a[href*=".com/Register.aspx?aid="],
 a[href*=".com/Register/?a="],
 a[href*=".com/tg.html?id="],
 a[href*=".com?intr="],
-a[href*=".engine.adglare.net/"],
 a[href*=".erodatalabs.com/"],
 a[href*=".foxqck.com/"],
 a[href*=".g2afse.com/"],
 a[href*=".gaimin.gg/cn"],
 a[href*=".holesg.xyz"],
 a[href*=".hongguotuiguang."],
-a[href*=".jmtybc.com"],
 a[href*=".labsda.com"] > img[src^="/game/20"],
+a[href*=".sadbaguette.com/"],
 a[href*=".ssmh"][href*="?u="],
 a[href*=".taobao.com"] > img[src*=".tucao."],
 a[href*=".xacg.info/"],
 a[href*=".xxmh"][href*="?u="],
-a[href*=".xyz:"] > img[src*=".qlogo.cn"],
 a[href*="//jjgirls.com/sex/Chaturbate"],
 a[href*="/122.51.121.126:"],
 a[href*="/137.220.194.105:"],
@@ -13927,45 +13747,34 @@ a[href*="/445.ee/"],
 a[href*="/?INTR="],
 a[href*="/?Intr="],
 a[href*="/?aff="][target="_blank"],
-a[href*="/?intr="],
-a[href*="/PageRegister?Agent="][target="_blank"],
+a[href*="/?intr="]{display:none!important}
+
 a[href*="/Register?a="],
 a[href*="/ads/adscenter."],
 a[href*="/auth/register?code="] > img,
 a[href*="/d27.tv"],
-a[href*="/entry/register"][href*="i_code"],
 a[href*="/h91.tv"],
 a[href*="/jump/next.php?r="],
 a[href*="/kt169.com"],
 a[href*="/l1y9.com"],
-a[href*="/lesi151.cc"],
-a[href*="/lesi198.com"],
 a[href*="/mobads.php?"],
 a[href*="/register/?i_code="] > img,
 a[href*="/uu5566.cn.com/"],
 a[href*="/vv88.life"],
 a[href*="/yfj8159.com"],
 a[href*="/yigeyuming3880.top"],
-a[href*="://2"] > img[src*=".qlogo.cn"]{display:none!important}
-
-a[href*="://4"][href*="/vod."],
 a[href*="://mgzs.cdn.bcebos.com/"],
 a[href*=":10443/"] > img[src$="gif"],
+a[href*=":52722/?cid="],
 a[href*=":7888/?register="],
 a[href*=":8701/?register="],
 a[href*="?channelCode="] > img[src*=".xyz"],
 a[href*="?invite_code="] > img[src*=".com"],
 a[href*="?register="] > img[src*=".douyinpic.com"],
 a[href*="?register="] > img[width="100%"],
-a[href*="aHR0cHM6Ly9xc2Z2bDExLmFsYXp2LmNvbS8zNzA4Lmh0bWw="],
-a[href*="bjty"] > img[src*="imgsrc.baidu.com"],
 a[href*="kdocs.cn"] > img[src*=".ax1x.com/"],
-a[href*="kdocs.cn"] > img[src*="sstv."],
 a[href*="xchina.click/prepare."],
-a[href="/e/member/register/index.php?tobind=0&groupid=1"],
-a[href="/gghtml/tyc.html"],
 a[href="/goto.php?url=hth"],
-a[href="/ht.html"],
 a[href="/iwagbwfiwehaeyh"],
 a[href="https://t.me/bokaiyunwujiankaiyun"],
 a[href="javascript:GoGd();"],
@@ -13982,9 +13791,7 @@ a[href^="/api/jump/"] > img[src*=".xyz/m/"],
 a[href^="/archives/"] > .post-card > .blog-background[style*="gif;base64"],
 a[href^="/dasp.php?a="],
 a[href^="/hy-"][ontouchstart],
-a[href^="/template/1/html/ad/"],
-a[href^="http"] > img[height="60px"][src*="imgsrc.baidu.com"],
-a[href^="http"] > img[src*="pic.rmb.bdstatic.com/"][src$=".gif"],
+a[href^="/link-index-aid-"] > img[src*=".wnimg2.cfd"],
 a[href^="http"][onclick^="setCookie"][style^="width:100%;height:100"],
 a[href^="http://ad.moemoe."],
 a[href^="http://adultfriendfinder.com/go/"],
@@ -14041,14 +13848,14 @@ a[href^="https://bngpt.com/"],
 a[href^="https://bodelen.com/"],
 a[href^="https://bongacams10.com/track?"],
 a[href^="https://bongacams2.com/track?"],
-a[href^="https://cam4com.go2cloud.org/"],
+a[href^="https://cam4com.go2cloud.org/"]{display:none!important}
+
 a[href^="https://camfapr.com/landing/click/"],
 a[href^="https://chaturbate.com/in/?"],
 a[href^="https://claring-loccelkin.com/"],
 a[href^="https://click.Ggpickaff.com/"],
 a[href^="https://click.candyoffers.com/"],
-a[href^="https://click.dtiserv2.com/"]{display:none!important}
-
+a[href^="https://click.dtiserv2.com/"],
 a[href^="https://click.hoolig.app/"],
 a[href^="https://click.linksynergy.com/fs-bin/"] > img,
 a[href^="https://clickadilla.com/"],
@@ -14142,14 +13949,14 @@ a[href^="https://quotationfirearmrevision.com/"],
 a[href^="https://random-affiliate.atimaze.com/"],
 a[href^="https://rixofa.com/"],
 a[href^="https://s.cant3am.com/"],
-a[href^="https://s.eunow4u.com/"],
+a[href^="https://s.eunow4u.com/"]{display:none!important}
+
 a[href^="https://s.gentlefieldpattern.com/"],
 a[href^="https://s.happyleafmotion.com/"],
 a[href^="https://s.ma3ion.com/"],
 a[href^="https://s.zlink3.com/"],
 a[href^="https://s.zlink7.com/"],
-a[href^="https://s.zlinkd.com/"]{display:none!important}
-
+a[href^="https://s.zlinkd.com/"],
 a[href^="https://s.zlinkn.com/"],
 a[href^="https://s.zlinkr.com/"],
 a[href^="https://s.zlinkt.com/"],
@@ -14233,33 +14040,23 @@ a[id][href*="/?aff="],
 a[id][href*="/?register="],
 a[onclick*="/dasp.php?a="],
 a[onclick*="open"] > img[src*=".dailygn.com/"],
-a[onclick^="_czc."] > .add,
-a[onclick^="_czc."] > .ads,
-a[onclick^="gtag"] > .add,
-a[onclick^="javascript:pc_"] > img[src*=".alicdn.com"],
 a[style="width:100%;height:100%;z-index:10000000000000000;position:absolute;top:0;left:0;"],
-a[target="_bank"] > img[src*=".360buyimg.com"][style="width:100%;height:auto;"],
 a[target="_blank"] > img.king,
-a[target="_blank"] > img[src*=".bitautoimg.com/"][src$=".gif"],
 a[target="_blank"] > img[src*=".ikstatic.cn"][style="width:100%;height:100%"],
-a[target="_blank"][href^="https://js."][href$=".com/download/4122_0.html"],
 ad-shield-ads,
 ad-slot,
 amp-ad,
 amp-ad-custom,
 amp-connatix-player,
 amp-embed[type="taboola"],
-amp-fx-flying-carpet{display:none!important}
+amp-fx-flying-carpet,
+app-ad{display:none!important}
 
-app-ad,
 app-advertisement,
 app-large-ad,
 aside[aria-label="retailmedia.complimentarySponsored"],
 aside[id^="adrotate_widgets-"],
 atf-ad-slot,
-body .has-ad,
-body > #__nuxt:first-child > div > .container > .top-menu + div[class],
-body > #__nuxt:first-child > div > .footer > .floatWindow + div[data-tag],
 body > .app + #htmlContenthtml,
 body > .dbfh,
 body > .zdhf,
@@ -14268,14 +14065,11 @@ body > div[style$=";background: #000;opacity:0.01;"],
 body > div[style=" max-width:990px; margin:0 auto;"] > a[target="_blank"],
 body > div[style="display:none;"] + div[style="display:none;"] + div[id][class][style^="background-color:"],
 body > noscript + #root > div > div > .grid + div[role] + div,
-body > noscript + #root > div > div > .grid + div[role] + div + div,
+body > noscript + #root > div > div > .grid + div[role] + div + div[class],
 body > noscript + #root > div > div > .grid > .m0auto > div > div:last-child,
-body.desktop[style^="-"] span[class*=" "] > a[href^="http"][rel="nofollow"][target="_blank"],
 body[onload*="u()"] > #x,
 broadstreet-zone-container,
 button[onclick*=".xacg.info/"],
-center > a[target="_blank"] > img[style="padding- bottom:5px;width:960px;height:120px;"],
-center > a[target="_blank"] > img[style="padding- bottom:5px;width:960px;height:60px;"],
 center > p > a[target="_blank"] > img[width="728px"][height="90px"],
 citrus-ad-wrapper,
 display-ad-component,
@@ -14284,12 +14078,9 @@ div#ad_id,
 div#xinxi,
 div[align="center"] > a[href^="/url/"] > img[src*=".alicdn.com"],
 div[align="center"] > a[href^="/url/"] > img[src*=".qpic.cn"],
-div[bannerlist],
 div[class$="-adlabel"],
 div[class^="Adstyled__AdWrapper-"],
 div[class^="is_"] > a > img[referrerpolicy="no-referrer"],
-div[class^="module-"] > a[href="/index/voddetail.html?id=1"],
-div[class^="ps_"][value="20"],
 div[data-ad-placeholder],
 div[data-ad-region],
 div[data-ad-wrapper],
@@ -14315,12 +14106,10 @@ div[id^="adv-"].adv,
 div[id^="apn_native_ad_slot_"],
 div[id^="crt-"][style],
 div[id^="div-ads-"],
-div[id^="em"] > a[onclick^="em"][max-width],
 div[id^="google_dfp_"],
 div[id^="gpt_ad_"],
 div[id^="lazyad-"],
 div[id^="mrec-leaderboard-"],
-div[id^="optidigital-adslot"],
 div[id^="photo-header-title-content-text-dall"],
 div[id^="rc-widget-"],
 div[id^="st"][style^="z-index: 999999999;"],
@@ -14340,54 +14129,33 @@ div[style^="line-height"][style*="http"][style$="fixed;"],
 div[style^="position"][onclick^="window.open"],
 gpt-ad,
 guj-ad,
-header + #main:nth-child(n+4) .container-fluid.mb-0.p-0,
-header + #main:nth-child(n+4) .container-fluid.mb-3.p-0,
-header + #main:nth-child(n+4) > div[id^="po-s"]:not(#po-shd),
 hl-adsense,
 iframe[scrolling="no"][sandbox*="allow-popups allow-modals"][style^="width: 100%; height: 100%; border: none;"],
 iframe[src*=".xxmh"][src*="?u="],
 img#GGADIMG,
 img#adv1,
-img[data-link][data-src*="/u/"]:not([data-link*="/i/"]),
-img[data-src*=".alicdn.com/img/ibank/"][src="/static/images/loadingerror.gif"],
-img[onclick*=".qq.com/doc/"]{display:none!important}
-
+img[onclick*=".qq.com/doc/"],
 img[onclick*="/2e9c9aa9.com"],
 img[onclick*="/statics/js/"],
 img[onclick="window.open(this.url)"][src*="qq.com"],
 img[onclick^="window.open"][src*=".360buyimg.com"],
 img[onclick^="window.open"][src*="pc.qq.com"],
-img[src$=".gif"][style="width:100%;max-width: 960px;height:45px;margin-bottom:2px;"],
-img[src$="/img/tianbo.gif"],
-img[src*=".c-ctrip.com"][style="width:100%;height:70px;"],
-img[src*=".jd.com"][style="width:100%;height:70px;"],
-img[src*=".meituan.net"][style="width:100%;height:70px;"],
-img[src*=".meiyida.tv/"],
-img[src*=".qpic.cn"][width="980"][height="80"],
-img[src*=".sinaimg."][style="width:1025px;height:80px"],
-img[src*=".sinaimg."][style="width:150px;height:300px"],
 img[src^="https://images.purevpnaffiliates.com"],
 img[src^="https://s-img.adskeeper.com/"],
 in-page-message[doskip],
 ps-connatix-module,
-script + #coupletBox,
 script + #rbbox,
 script + .dbfh,
 script + .header_rmb,
-script + a[href] > img[src*="lbsugc.cdn.bcebos.com"],
-script + a[target="_bank"] > img[src*=".c-ctrip.com"][style="width:100%;height:auto;"],
-script[src="/js/sy2.js"] + div[align="center"],
+sellwild-widget,
 span[data-ez-ph-id],
 span[id^="ezoic-pub-ad-placeholder-"],
 span[title="neteasefooter"],
-style + .a-loading,
-style + .need_grid_img,
-style + .topd,
-style + .topd + .bottomd,
+style + .a-loading{display:none!important}
+
 style + .vdgdo,
-table[style="border:#7D8C8E solid 1px;height: 30px;text-align: center;"],
-td[id^="td_"] > a[href^="/htmm/"],
 vg-pause-ads,
 vg-pause-f,
 zeus-ad{display:none!important}
 
+}
