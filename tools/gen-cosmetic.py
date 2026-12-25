@@ -30,6 +30,9 @@ import sys
 
 CHUNK_SIZE = 100
 
+# pause.js sets this attribute on a paused site; every rule sits inside it.
+GATE = "html:not([data-glassblock-off])"
+
 # uBlock/ABP procedural extensions: not plain CSS, cannot be expressed here.
 PROCEDURAL = re.compile(
     r":(?:-abp-)?(?:has|has-text|contains|matches-css|matches-path|matches-attr|"
@@ -75,6 +78,10 @@ def usable(sel):
         return False
     # A bare tag name would hide half the web; require some specificity.
     if re.fullmatch(r"[A-Za-z0-9]+", sel):
+        return False
+    # Every rule is nested under <html>, so one that names <html> itself could
+    # never match. None do today; drop it visibly rather than emit a dead rule.
+    if re.match(r"html\b|:root\b", sel):
         return False
     return True
 
@@ -131,12 +138,15 @@ def main():
     out.write(" * selectors live in hide-ads.css; site-scoped ones in their own files.\n")
     out.write(f" *\n * {len(selectors)} selectors, emitted in chunks of {CHUNK_SIZE} so that one\n")
     out.write(" * selector Chrome dislikes costs a chunk rather than the whole sheet.\n")
+    out.write(" * The outer rule is the switch pause.js uses on a paused site.\n")
     out.write(" */\n\n")
+    out.write(GATE + "{\n\n")
 
     for i in range(0, len(selectors), CHUNK_SIZE):
         chunk = selectors[i:i + CHUNK_SIZE]
         out.write(",\n".join(chunk))
         out.write("{display:none!important}\n\n")
+    out.write("}\n")
 
     print(f"gen-cosmetic: {len(selectors)} generic selectors -> stdout; "
           f"skipped {stats['domain_scoped']} domain-scoped, "

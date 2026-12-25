@@ -23,19 +23,56 @@ function hostOf(url) {
   }
 }
 
-/** Lowest unused id in the pause range. Hashing the host would be shorter but
-    two hosts could collide, and pausing one would silently unpause the other. */
-async function nextPauseId() {
-  const rules = await chrome.declarativeNetRequest.getDynamicRules();
-  const used = new Set(rules.map((r) => r.id));
-  let id = PAUSE_ID_BASE;
-  while (used.has(id)) id++;
-  return id;
+/** The two rules that pause a host, on the lowest unused ids. Hashing the host
+    would be shorter but two hosts could collide, and pausing one would silently
+    unpause the other.
+
+    allowAllRequests covers everything the page embeds, but Chrome applies it to
+    a frame only once it has handled the navigation. Moving between two pages of
+    one site, the new page's first requests can get there earlier and be
+    blocked. The second rule needs no such bookkeeping. */
+async function pauseRules(host) {
+  const used = new Set((await pauses()).map((p) => p.id));
+  const ids = [];
+  for (let id = PAUSE_ID_BASE; ids.length < 2; id++) {
+    if (!used.has(id)) ids.push(id);
+  }
+  const priority = 100; // above every static rule, including the $important ones at 2
+  return [
+    {
+      id: ids[0],
+      priority,
+      action: { type: 'allowAllRequests' },
+      condition: { requestDomains: [host], resourceTypes: ['main_frame', 'sub_frame'] },
+    },
+    {
+      id: ids[1],
+      priority,
+      action: { type: 'allow' },
+      condition: { initiatorDomains: [host] },
+    },
+  ];
 }
 
-async function pausedRuleFor(host) {
+/** Every pause rule there is, as { id, host }. */
+async function pauses() {
   const rules = await chrome.declarativeNetRequest.getDynamicRules();
-  return rules.find((r) => r.condition?.requestDomains?.includes(host)) || null;
+  return rules
+    .filter((r) => r.id >= PAUSE_ID_BASE)
+    .map(({ id, condition: c }) => ({ id, host: (c.requestDomains || c.initiatorDomains)[0] }));
+}
+
+/** The ones that cover a host: its own, and any set on a parent domain, since
+    the rules match subdomains too. */
+async function pausesCovering(host) {
+  return (await pauses()).filter((p) => host === p.host || host.endsWith('.' + p.host));
+}
+
+/** Copy the paused hosts to where pause.js can read them; content scripts have
+    no access to the rules. The rules stay the one source of truth. */
+async function publishPauses() {
+  const pausedHosts = [...new Set((await pauses()).map((p) => p.host))];
+  await chrome.storage.local.set({ pausedHosts });
 }
 
 async function refreshRulesets() {
@@ -45,7 +82,7 @@ async function refreshRulesets() {
   }
   statusEl.textContent = enabled.length
     ? `Blocking with ${enabled.length}/${RULESETS.length} rulesets`
-    : 'Paused';
+    : 'Network blocking is off; element hiding is still on';
 }
 
 async function refreshSite() {
@@ -65,16 +102,19 @@ async function refreshSite() {
   hostEl.querySelector('b').textContent = currentHost;
   pauseEl.disabled = false;
 
-  const paused = await pausedRuleFor(currentHost);
+  const pauses = await pausesCovering(currentHost);
+  const paused = pauses.length > 0;
+  const parent = pauses.find((p) => p.host !== currentHost);
   pauseEl.dataset.paused = paused ? 'true' : 'false';
-  pauseEl.textContent = paused ? 'Resume on this site' : 'Pause on this site';
+  if (parent) pauseEl.textContent = `Resume on ${parent.host}`;
+  else pauseEl.textContent = paused ? 'Resume on this site' : 'Pause on this site';
 
   await refreshBlockedCount(paused);
 }
 
 async function refreshBlockedCount(paused) {
   if (paused) {
-    blockedEl.textContent = 'Rules bypassed here';
+    blockedEl.textContent = 'Blocking and hiding are off here';
     return;
   }
   try {
@@ -95,28 +135,18 @@ pauseEl.addEventListener('click', async () => {
   if (!currentHost) return;
   pauseEl.disabled = true;
 
-  const existing = await pausedRuleFor(currentHost);
-  if (existing) {
+  const existing = await pausesCovering(currentHost);
+  if (existing.length) {
     await chrome.declarativeNetRequest.updateDynamicRules({
-      removeRuleIds: [existing.id],
+      removeRuleIds: existing.map((p) => p.id),
     });
   } else {
     await chrome.declarativeNetRequest.updateDynamicRules({
-      addRules: [
-        {
-          id: await nextPauseId(),
-          // Above every static rule, including the $important ones at 2.
-          priority: 100,
-          action: { type: 'allowAllRequests' },
-          condition: {
-            requestDomains: [currentHost],
-            resourceTypes: ['main_frame', 'sub_frame'],
-          },
-        },
-      ],
+      addRules: await pauseRules(currentHost),
     });
   }
 
+  await publishPauses();
   await refreshSite();
   if (currentTab) chrome.tabs.reload(currentTab.id);
 });
@@ -134,3 +164,4 @@ for (const id of RULESETS) {
 
 refreshRulesets();
 refreshSite();
+publishPauses();

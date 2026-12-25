@@ -3,7 +3,12 @@
   "name": "GlassBlock",
   "version": "1.4.0",
   "description": "A minimal, self-built ad blocker: declarativeNetRequest network blocking (EasyList + EasyList China + EasyPrivacy) plus generated and hand-written cosmetic element hiding.",
-  "permissions": ["declarativeNetRequest", "declarativeNetRequestFeedback", "activeTab"],
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "activeTab",
+    "storage"
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -33,13 +38,6 @@
       }
     ]
   },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "css": ["hide-generic.css", "hide-ads.css"],
-      "run_at": "document_start"
-    }
-  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -47,5 +45,36 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "pause.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "css": [
+        "hide-ads.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "css": [
+        "hide-generic.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
 }
