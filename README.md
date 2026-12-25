@@ -186,7 +186,7 @@ html:not([data-glassblock-off]) {
 tools/run-tests.sh
 ```
 
-The converter and generator tests need only Python. The browser tests load the extension into a real Chromium through Playwright, which lives outside this repo; the top of the script says how to install it. Run them before committing refreshed lists: nothing else proves that Chrome accepts the result.
+The converter and generator tests need only Python. The browser tests load the extension into a real Chromium through Playwright, which lives outside this repo; the top of the script says how to install it. Run them before committing refreshed lists: nothing else proves that Chrome accepts the result. GitHub Actions runs all of it on every push.
 
 ## Licensing and attribution
 
