@@ -19,6 +19,14 @@ python3 tools/convert.py "$tmp/easyprivacy.txt"   "$tmp/rules_easyprivacy.json"
 python3 tools/convert.py "$tmp/easylistchina.txt" "$tmp/rules_easylistchina.json"
 
 python3 tools/gen-cosmetic.py "$tmp/easylist.txt" "$tmp/easylistchina.txt" > "$tmp/hide-generic.css"
+python3 tools/gen-exemptions.py manifest.json "$tmp/easylist.txt" "$tmp/easylistchina.txt" > "$tmp/manifest.json"
+
+# Chrome refuses the whole extension over one bad rule, so check before installing.
+echo "Checking the rules..."
+python3 tools/check-rules.py rules_custom.json "$tmp"/rules_*.json || {
+  echo "ABORTED: Chrome would reject these rules; nothing was replaced" >&2
+  exit 1
+}
 
 # Sanity-check the output before it is allowed anywhere near the extension.
 # --fail catches an HTTP error and curl catches a truncated transfer, but a
@@ -35,6 +43,7 @@ FLOORS = {
     "rules_easyprivacy.json": 1000,
 }
 COSMETIC_FLOOR = 5000
+EXEMPTION_FLOOR = 100
 
 total = len(json.load(open("rules_custom.json")))
 for name, floor in FLOORS.items():
@@ -52,6 +61,13 @@ if selectors < COSMETIC_FLOOR:
              f"(floor {COSMETIC_FLOOR})")
 print(f"  hide-generic.css: {selectors} selectors")
 
+manifest = json.load(open(f"{tmp}/manifest.json", encoding="utf-8"))
+exempt = sum(len(e.get("exclude_matches", ())) for e in manifest["content_scripts"])
+if exempt < EXEMPTION_FLOOR:
+    sys.exit(f"ABORTED: only {exempt} sites exempt from generic hiding "
+             f"(floor {EXEMPTION_FLOOR})")
+print(f"  manifest.json: {exempt} sites exempt from generic hiding")
+
 # Chrome guarantees only 30,000 static rules across all enabled rulesets.
 if total > 30000:
     sys.exit(f"ABORTED: {total} total rules exceeds Chrome's guaranteed 30,000 limit")
@@ -62,5 +78,6 @@ mv "$tmp/rules_easylist.json"      rules_easylist.json
 mv "$tmp/rules_easyprivacy.json"   rules_easyprivacy.json
 mv "$tmp/rules_easylistchina.json" rules_easylistchina.json
 mv "$tmp/hide-generic.css"         hide-generic.css
+mv "$tmp/manifest.json"            manifest.json
 
 echo "Done. Reload the extension at chrome://extensions (click the ↻ icon) to apply."
